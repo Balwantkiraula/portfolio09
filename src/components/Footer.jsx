@@ -42,7 +42,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-[#0b1b32] border-t border-slate-800 text-white relative overflow-hidden">
+    <footer className="bg-[#07080c] border-t border-slate-800 text-white relative overflow-hidden">
       {/* Background Subtle Mesh grid */}
       <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
         <div
@@ -55,20 +55,20 @@ const Footer = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Footer Content */}
-        <div className="py-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center md:text-left">
           {/* Developer Brand Section */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center space-x-3">
+          <div className="lg:col-span-2 space-y-4 flex flex-col items-center md:items-start">
+            <div className="flex items-center justify-center md:justify-start space-x-3">
               <div className="w-10 h-10 bg-gradient-to-tr from-purple-600 to-cyan-500 rounded-xl flex items-center justify-center font-mono font-bold text-white shadow-md text-sm border border-white/20">
                 &lt;BK/&gt;
               </div>
-              <div>
-                <span className="text-2xl font-extrabold text-white tracking-tight">Balwant Kiraula</span>
+              <div className="text-left">
+                <span className="text-2xl font-extrabold text-white tracking-tight block">Balwant Kiraula</span>
                 <p className="text-xs text-cyan-400 font-mono font-medium">frontend.developer()</p>
               </div>
             </div>
 
-            <p className="text-slate-300 max-w-md leading-relaxed text-sm font-normal">
+            <p className="text-slate-300 max-w-md leading-relaxed text-sm font-normal mx-auto md:mx-0">
               Specialized in crafting modern, responsive web applications with React.js, Next.js, and clean UI architecture.
             </p>
 
@@ -78,14 +78,14 @@ const Footer = () => {
               status: open_for_opportunities
             </div>
 
-            <div className="flex space-x-3 pt-2">
+            <div className="flex justify-center md:justify-start space-x-3 pt-2">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-slate-800/90 hover:bg-purple-650 rounded-xl flex items-center justify-center text-slate-300 hover:text-white transition-all duration-300 hover:scale-110 border border-slate-700/60"
+                  className="w-10 h-10 bg-slate-800/90 hover:bg-amber-500 hover:text-black rounded-xl flex items-center justify-center text-slate-300 transition-all duration-300 hover:scale-110 border border-slate-700/60"
                   aria-label={social.name}
                 >
                   {social.icon}
@@ -95,17 +95,17 @@ const Footer = () => {
           </div>
 
           {/* Navigation Links */}
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4 font-mono">
               Navigation
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 flex flex-col items-center md:items-start">
               {quickLinks.map((link, index) => (
                 <li key={index}>
                   <button
                     type="button"
                     onClick={() => scrollToSection(link.href)}
-                    className="text-slate-400 hover:text-cyan-400 transition-colors text-sm font-medium hover:translate-x-1 duration-200 cursor-pointer"
+                    className="text-slate-400 hover:text-amber-400 transition-colors text-sm font-medium hover:translate-x-1 duration-200 cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
                   >
                     {link.name}
                   </button>
@@ -115,12 +115,12 @@ const Footer = () => {
           </div>
 
           {/* Contact Details */}
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4 font-mono">
               Contact
             </h3>
-            <div className="space-y-3 text-xs sm:text-sm font-normal">
-              <div className="flex items-center space-x-2.5 text-slate-300">
+            <div className="space-y-3 text-xs sm:text-sm font-normal flex flex-col items-center md:items-start">
+              <div className="flex items-center justify-center md:justify-start space-x-2.5 text-slate-300">
                 <svg className="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -128,7 +128,7 @@ const Footer = () => {
                   balwantkiraula123@gmail.com
                 </a>
               </div>
-              <div className="flex items-center space-x-2.5 text-slate-300">
+              <div className="flex items-center justify-center md:justify-start space-x-2.5 text-slate-300">
                 <svg className="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
@@ -136,7 +136,7 @@ const Footer = () => {
                   +91 7618135309
                 </a>
               </div>
-              <div className="flex items-center space-x-2.5 text-slate-300">
+              <div className="flex items-center justify-center md:justify-start space-x-2.5 text-slate-300">
                 <svg className="w-4 h-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />

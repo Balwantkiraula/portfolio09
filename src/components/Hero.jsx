@@ -221,12 +221,12 @@ const Hero = () => {
 
             {/* Main Name Heading */}
             <motion.div variants={itemVariants} className="w-full">
-              <span className="block text-sm sm:text-base font-bold uppercase tracking-widest text-slate-500 mb-1">
+              <span className="block text-xs sm:text-base font-bold uppercase tracking-widest text-slate-500 mb-1">
                 Frontend Developer
               </span>
               <h1 
                 id="hero-heading" 
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-4"
+                className="text-3.5xl min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-3 sm:mb-4"
               >
                 <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
                   Balwant Kiraula
@@ -235,8 +235,8 @@ const Hero = () => {
             </motion.div>
 
             {/* Dynamic Animated Role Text */}
-            <motion.div className="h-10 sm:h-12 flex items-center justify-center lg:justify-start mb-4 w-full" variants={itemVariants}>
-              <p className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700">
+            <motion.div className="h-9 sm:h-12 flex items-center justify-center lg:justify-start mb-3 sm:mb-4 w-full" variants={itemVariants}>
+              <p className="text-lg min-[400px]:text-xl sm:text-2xl md:text-3xl font-bold text-slate-700">
                 I build with{' '}
                 <span className="bg-gradient-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent font-extrabold">
                   {displayText}

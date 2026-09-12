@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { motion, LayoutGroup } from 'framer-motion'
 import profileImage from '../assets/1757647829086.jpg'
-import { FiDownload } from 'react-icons/fi'
+import { FiDownload, FiSun } from 'react-icons/fi'
+import { FaFire } from 'react-icons/fa'
+import { useTheme } from '../context/ThemeContext'
 
 // Use motion explicitly to satisfy certain linters that don't detect JSX usage
 void motion
@@ -10,6 +12,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { theme, toggleTheme, isNamasteDev } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,13 +72,14 @@ const Navbar = () => {
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
           <motion.div 
-            className="flex items-center space-x-3"
+            className="flex items-center space-x-3 cursor-pointer"
+            onClick={() => scrollToSection('home')}
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15, duration: 0.5 }}
           >
             <motion.div 
-              className="w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-white/50"
+              className={`w-10 h-10 rounded-xl overflow-hidden shadow-sm border ${isNamasteDev ? 'border-amber-500/40 shadow-amber-500/20' : 'border-white/50'}`}
               whileHover={{ rotate: 5, scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
@@ -97,7 +101,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <LayoutGroup>
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-6">
               <div className="flex items-center space-x-6">
                 {navItems.map((item, index) => (
                   <motion.button
@@ -128,7 +132,34 @@ const Navbar = () => {
                 ))}
               </div>
 
-              {/* Header Button with Production-Ready Hover Effect */}
+              {/* Dev Theme Toggle Button */}
+              <motion.button
+                type="button"
+                onClick={toggleTheme}
+                className={`relative px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
+                  isNamasteDev 
+                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25 shadow-amber-500/10' 
+                    : 'bg-white/90 border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-300 hover:bg-white'
+                }`}
+                whileHover={{ scale: 1.05, y: -1 }}
+                whileTap={{ scale: 0.95 }}
+                title={`Switch to ${isNamasteDev ? 'Light Theme' : 'Dev Theme'}`}
+                aria-label="Toggle Theme"
+              >
+                {isNamasteDev ? (
+                  <>
+                    <FiSun className="text-amber-400 text-sm" />
+                    <span>Light Mode</span>
+                  </>
+                ) : (
+                  <>
+                    <FaFire className="text-orange-500 text-sm animate-pulse" />
+                    <span>Dev Theme</span>
+                  </>
+                )}
+              </motion.button>
+
+              {/* Resume Download Button */}
               <motion.button
                 onClick={() => {
                   const link = document.createElement('a')
@@ -153,11 +184,25 @@ const Navbar = () => {
             </div>
           </LayoutGroup>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile menu and Theme Toggle */}
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={`p-2 rounded-xl text-xs font-bold border ${
+                isNamasteDev 
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-400' 
+                  : 'bg-white border-slate-200 text-slate-700'
+              }`}
+              aria-label="Toggle Theme"
+              title={`Switch to ${isNamasteDev ? 'Light Theme' : 'Dev Theme'}`}
+            >
+              {isNamasteDev ? <FiSun className="text-base" /> : <FaFire className="text-orange-500 text-base" />}
+            </button>
+
             <motion.button 
               type="button"
-              className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-550 rounded-md"
+              className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-550 rounded-md p-1.5"
               whileTap={{ scale: 0.9 }}
               whileHover={{ rotate: 3 }}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -178,9 +223,19 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
       {/* Mobile menu panel */}
       {mobileOpen && (
-        <div id="mobile-nav-panel" className="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-lg" role="region" aria-label="Mobile sections">
+        <div 
+          id="mobile-nav-panel" 
+          className={`md:hidden backdrop-blur-xl border-t shadow-2xl ${
+            isNamasteDev 
+              ? 'bg-[#090a0f]/98 border-amber-500/20 text-slate-100' 
+              : 'bg-white/95 border-slate-100 text-slate-900'
+          }`} 
+          role="region" 
+          aria-label="Mobile sections"
+        >
           <div className="px-4 py-3 space-y-1">
             {navItems.map(item => (
               <button
@@ -188,15 +243,41 @@ const Navbar = () => {
                 type="button"
                 onClick={() => scrollToSection(item.id)}
                 aria-current={activeSection === item.id ? 'true' : undefined}
-                className={`w-full text-left px-3 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  activeSection === item.id ? 'text-purple-600 bg-purple-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                  activeSection === item.id 
+                    ? (isNamasteDev ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30' : 'text-purple-600 bg-purple-50')
+                    : (isNamasteDev ? 'text-slate-300 hover:text-amber-300 hover:bg-slate-800/40' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50')
                 }`}
               >
                 {item.label}
               </button>
             ))}
-            {/* Mobile Resume CTA */}
+
+            {/* Mobile Theme Toggle */}
             <div className="pt-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className={`w-full text-center px-4 py-2.5 rounded-full font-bold text-sm mb-2 border flex items-center justify-center gap-2 ${
+                  isNamasteDev 
+                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25' 
+                    : 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
+                }`}
+              >
+                {isNamasteDev ? (
+                  <>
+                    <FiSun className="text-base" /> Switch to Light Mode
+                  </>
+                ) : (
+                  <>
+                    <FaFire className="text-base text-orange-500" /> Switch to Dev Theme
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Mobile Resume CTA */}
+            <div>
               <button
                 onClick={() => {
                   const link = document.createElement('a')

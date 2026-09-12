@@ -210,7 +210,7 @@ const Contact = () => {
 
           {/* Right Column - Contact Form with Cyan/Blue Theme Background */}
           <motion.div 
-            className="bg-gradient-to-br from-white/95 via-cyan-50/60 to-blue-50/45 backdrop-blur-md rounded-3xl border border-cyan-200/90 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between min-h-[500px] relative group hover:-translate-y-1.5 overflow-hidden" 
+            className="bg-gradient-to-br from-white/95 via-cyan-50/60 to-blue-50/45 backdrop-blur-md rounded-3xl border border-cyan-200/90 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 p-4 sm:p-6 md:p-8 flex flex-col justify-between min-h-[500px] relative group hover:-translate-y-1.5 overflow-hidden" 
             variants={fadeUp}
           >
             <AnimatePresence mode="wait">

@@ -144,7 +144,7 @@ const Projects = () => {
           {duplicatedProjects.map((project, idx) => (
             <div 
               key={`${project.id}-${idx}`}
-              className={`w-[300px] sm:w-[340px] md:w-[360px] shrink-0 group ${project.cardBg} backdrop-blur-md rounded-3xl border ${project.border} shadow-md hover:shadow-2xl ${project.shadow} transition-all duration-300 relative flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-2`}
+              className={`w-[275px] min-[380px]:w-[315px] sm:w-[340px] md:w-[360px] shrink-0 group ${project.cardBg} backdrop-blur-md rounded-3xl border ${project.border} shadow-md hover:shadow-2xl ${project.shadow} transition-all duration-300 relative flex flex-col justify-between overflow-hidden cursor-pointer hover:-translate-y-2`}
               onMouseEnter={() => setHoveredProject(`${project.id}-${idx}`)}
               onMouseLeave={() => setHoveredProject(null)}
             >

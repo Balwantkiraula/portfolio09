@@ -92,7 +92,7 @@ const Experience = () => {
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
-              className={`${exp.cardBg} backdrop-blur-md rounded-3xl border ${exp.borderColor} shadow-md ${exp.shadowGlow} transition-all duration-300 p-6 md:p-8 flex flex-col justify-between relative group cursor-pointer overflow-hidden`}
+              className={`${exp.cardBg} backdrop-blur-md rounded-3xl border ${exp.borderColor} shadow-md ${exp.shadowGlow} transition-all duration-300 p-4 sm:p-6 md:p-8 flex flex-col justify-between relative group cursor-pointer overflow-hidden`}
               variants={fadeUp}
               whileHover={{ y: -8, scale: 1.015 }}
               transition={{ type: 'spring', stiffness: 350, damping: 22 }}
@@ -153,7 +153,7 @@ const Experience = () => {
                         <span className={`w-4.5 h-4.5 rounded-full ${exp.checkIconBg} flex items-center justify-center shrink-0 mt-0.5 border shadow-2xs transition-all duration-200 group-hover/item:scale-115`}>
                           <FiCheck className="w-2.5 h-2.5 stroke-[3]" />
                         </span>
-                        <span className="group-hover/item:text-slate-900 transition-colors">{achievement}</span>
+                        <span className="text-slate-700 transition-colors">{achievement}</span>
                       </li>
                     ))}
                   </ul>

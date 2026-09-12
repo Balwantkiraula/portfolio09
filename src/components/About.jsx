@@ -125,11 +125,11 @@ const About = () => {
           </motion.div>
 
           {/* Right Column - Large Profile Image with Circular Technology Orbit & Stats */}
-          <motion.div className="space-y-6" variants={container}>
+          <motion.div className="space-y-6 w-full max-w-full overflow-hidden" variants={container}>
             {/* Circular Orbiting Technologies Container with Large Image */}
             <motion.div className="relative flex items-center justify-center py-2" variants={fadeUp}>
               {/* Outer Orbit Track Container */}
-              <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] md:w-[440px] md:h-[440px] flex items-center justify-center">
+              <div className="relative w-[280px] h-[280px] min-[380px]:w-[320px] min-[380px]:h-[320px] sm:w-[390px] sm:h-[390px] md:w-[440px] md:h-[440px] flex items-center justify-center">
                 
                 {/* Orbit Guideline Ring SVG */}
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 500">
@@ -176,7 +176,6 @@ const About = () => {
                   {technologies.map((tech, index) => {
                     const total = technologies.length
                     const angle = (index / total) * 2 * Math.PI
-                    // radius percentage from center (46% places badges right on the orbit ring)
                     const radius = 46
                     const left = 50 + radius * Math.cos(angle)
                     const top = 50 + radius * Math.sin(angle)
@@ -198,13 +197,13 @@ const About = () => {
                           }}
                         >
                           <motion.div
-                            className={`group relative w-10 h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg border border-slate-200/90 flex items-center justify-center cursor-pointer transition-all duration-300 ${tech.bg}`}
+                            className={`group relative w-8 h-8 min-[380px]:w-10 min-[380px]:h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/90 flex items-center justify-center cursor-pointer transition-all duration-300 ${tech.bg}`}
                             whileHover={{ scale: 1.25, zIndex: 50 }}
                             onHoverStart={() => setHoveredTech(tech.name)}
                             onHoverEnd={() => setHoveredTech(null)}
                           >
                             <IconComponent
-                              className="text-lg sm:text-2xl md:text-3xl transition-transform duration-300 group-hover:scale-110"
+                              className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl transition-transform duration-300 group-hover:scale-110"
                               style={{ color: tech.color }}
                             />
 
@@ -220,21 +219,21 @@ const About = () => {
                 </motion.div>
 
                 {/* Big Center Profile Image */}
-                <div className="relative z-10 w-56 h-56 sm:w-72 sm:h-72 md:w-[320px] md:h-[320px] rounded-[1.75rem] sm:rounded-[2.25rem] overflow-hidden shadow-2xl border-4 sm:border-6 border-white/90 bg-white/40 backdrop-blur-sm group">
+                <div className="relative z-10 w-48 h-48 min-[380px]:w-56 min-[380px]:h-56 sm:w-68 sm:h-68 md:w-[300px] md:h-[300px] rounded-[1.5rem] sm:rounded-[2.25rem] overflow-hidden shadow-2xl border-4 sm:border-6 border-white/90 bg-white/40 backdrop-blur-sm group">
                   <img
                     src={profileImage}
                     alt="Balwant Kiraula"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* Subtle inner highlight */}
-                  <div className="absolute inset-0 rounded-[1.75rem] sm:rounded-[2.25rem] ring-1 ring-inset ring-black/5 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-[1.5rem] sm:rounded-[2.25rem] ring-1 ring-inset ring-black/5 pointer-events-none" />
                 </div>
 
               </div>
             </motion.div>
 
             {/* Quick Stats Grid with Unique Colors */}
-            <motion.div className="grid grid-cols-2 gap-3 sm:gap-4" variants={container}>
+            <motion.div className="grid grid-cols-2 gap-2.5 sm:gap-4 w-full" variants={container}>
               {[
                 {
                   value: 'Entry Level',
@@ -271,14 +270,14 @@ const About = () => {
               ].map((stat, i) => (
                 <motion.div
                   key={i}
-                  className={`${stat.bg} ${stat.border} border rounded-2xl p-4 sm:p-5 text-center shadow-md hover:shadow-xl ${stat.shadow} backdrop-blur-md transition-all duration-300`}
+                  className={`${stat.bg} ${stat.border} border rounded-2xl p-3 sm:p-5 text-center shadow-md hover:shadow-xl ${stat.shadow} backdrop-blur-md transition-all duration-300`}
                   variants={fadeUp}
                   whileHover={{ scale: 1.04, y: -3 }}
                 >
-                  <div className={`text-xl sm:text-2xl md:text-3xl font-extrabold ${stat.color} mb-1 tracking-tight`}>
+                  <div className={`text-lg min-[380px]:text-xl sm:text-2xl md:text-3xl font-extrabold ${stat.color} mb-0.5 sm:mb-1 tracking-tight`}>
                     {stat.value}
                   </div>
-                  <div className="text-slate-600 font-bold text-xs sm:text-sm">{stat.label}</div>
+                  <div className="text-slate-600 font-bold text-[11px] sm:text-sm">{stat.label}</div>
                 </motion.div>
               ))}
             </motion.div>

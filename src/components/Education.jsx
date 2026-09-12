@@ -77,7 +77,7 @@ const Education = () => {
           {educationItems.map((edu, index) => (
             <motion.div 
               key={index} 
-              className={`${edu.cardBg} backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-md ${edu.shadowGlow} border ${edu.borderColor} transition-all duration-300 flex flex-col justify-between relative group cursor-pointer overflow-hidden`}
+              className={`${edu.cardBg} backdrop-blur-md rounded-3xl p-4 sm:p-6 md:p-8 shadow-md ${edu.shadowGlow} border ${edu.borderColor} transition-all duration-300 flex flex-col justify-between relative group cursor-pointer overflow-hidden`}
               variants={fadeUp}
               whileHover={{ y: -8, scale: 1.015 }}
               transition={{ type: 'spring', stiffness: 350, damping: 22 }}
