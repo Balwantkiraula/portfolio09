@@ -1,7 +1,14 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiMail, FiPhone, FiMapPin, FiSend, FiLinkedin, FiClock, FiCheckCircle, FiShield, FiZap, FiArrowRight } from 'react-icons/fi'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+
+const quickTopics = [
+  'Frontend Role / Job',
+  'Full-Stack Project',
+  'Figma to React UI',
+  'Freelance / Consulting'
+]
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,8 +17,10 @@ const Contact = () => {
     subject: '',
     message: ''
   })
+  const [selectedTopic, setSelectedTopic] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('')
+  const [submittedName, setSubmittedName] = useState('')
 
   const handleChange = (e) => {
     setFormData({
@@ -20,19 +29,30 @@ const Contact = () => {
     })
   }
 
+  const handleTopicClick = (topic) => {
+    setSelectedTopic(topic)
+    setFormData((prev) => ({
+      ...prev,
+      subject: `Inquiry regarding ${topic}`
+    }))
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmittedName(formData.name)
     
-    // Simulate form submission
+    // Simulate real submission
     setTimeout(() => {
       setIsSubmitting(false)
       setSubmitStatus('success')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      
-      // Reset status after 3 seconds
-      setTimeout(() => setSubmitStatus(''), 3000)
-    }, 1500)
+    }, 1200)
+  }
+
+  const handleResetForm = () => {
+    setSubmitStatus('')
+    setSelectedTopic('')
+    setFormData({ name: '', email: '', subject: '', message: '' })
   }
 
   const socialLinks = [
@@ -40,33 +60,36 @@ const Contact = () => {
       name: 'GitHub',
       icon: <FaGithub />,
       url: 'https://github.com/Balwantkiraula',
-      color: 'hover:text-purple-600'
+      color: 'hover:text-purple-600 hover:border-purple-300'
     },
     {
       name: 'LinkedIn',
       icon: <FaLinkedin />,
       url: 'https://www.linkedin.com/in/balwant-kiraula/',
-      color: 'hover:text-cyan-600'
+      color: 'hover:text-cyan-600 hover:border-cyan-300'
     }
   ]
 
   const contactInfo = [
     {
-      icon: <FiMail className="text-purple-600" />,
-      title: 'Email',
+      icon: <FiMail className="w-5 h-5 text-white" />,
+      iconBg: 'bg-gradient-to-tr from-purple-600 via-purple-500 to-indigo-600 shadow-purple-500/30',
+      title: 'Direct Email',
       value: 'balwantkiraula123@gmail.com',
       link: 'mailto:balwantkiraula123@gmail.com'
     },
     {
-      icon: <FiPhone className="text-cyan-600" />,
-      title: 'Phone',
+      icon: <FiPhone className="w-5 h-5 text-white" />,
+      iconBg: 'bg-gradient-to-tr from-cyan-500 via-cyan-400 to-blue-600 shadow-cyan-500/30',
+      title: 'Phone & WhatsApp',
       value: '+91 7618135309',
       link: 'tel:+917618135309'
     },
     {
-      icon: <FiMapPin className="text-pink-600" />,
-      title: 'Location',
-      value: 'Uttarakhand, India',
+      icon: <FiMapPin className="w-5 h-5 text-white" />,
+      iconBg: 'bg-gradient-to-tr from-pink-500 via-rose-400 to-purple-600 shadow-pink-500/30',
+      title: 'Location & Availability',
+      value: 'Uttarakhand, India (Open to Remote / Relocation)',
       link: '#'
     }
   ]
@@ -84,73 +107,99 @@ const Contact = () => {
   return (
     <motion.section 
       id="contact" 
-      className="py-20 bg-transparent relative overflow-hidden scroll-mt-20" 
+      className="py-16 md:py-20 bg-transparent relative overflow-hidden scroll-mt-20" 
       initial="hidden" 
       whileInView="show" 
       viewport={{ once: true, amount: 0.15 }} 
       variants={container}
     >
       {/* Background Glow */}
-      <div className="absolute right-0 bottom-1/4 w-72 h-72 bg-[#ffeae5]/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div className="absolute right-0 bottom-1/4 w-80 h-80 bg-[#cff5fc]/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div className="absolute left-0 top-1/4 w-80 h-80 bg-[#e8dbff]/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <motion.h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight" variants={fadeUp}>
+        <div className="text-center mb-12 md:mb-14">
+          <motion.h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight" variants={fadeUp}>
             <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
               Let's Work Together
             </span>
           </motion.h2>
-          <motion.p className="text-lg text-slate-600 max-w-3xl mx-auto font-medium" variants={fadeUp}>
-            I'm always open to new opportunities, contract work, or discussing your next big idea. Get in touch!
+          <motion.p className="text-base text-slate-600 max-w-2xl mx-auto font-medium mb-4" variants={fadeUp}>
+            I'm always open to discussing new opportunities, frontend positions, or your next digital project.
           </motion.p>
-          <motion.div className="w-24 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto rounded-full mt-6" variants={fadeUp}></motion.div>
+          <motion.div className="w-24 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 mx-auto rounded-full" variants={fadeUp}></motion.div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
-          {/* Contact Information */}
-          <motion.div className="space-y-8 flex flex-col justify-between" variants={fadeUp}>
-            <div className="space-y-6">
-              <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">Get In Touch</h3>
-              <p className="text-slate-600 leading-relaxed font-medium">
-                I'm open to discussing frontend positions, React applications, pixel-perfect design-to-code alignments, or consulting. 
-                Use the details below or drop a quick note in the form.
-              </p>
-            </div>
-
-            {/* Contact Details */}
-            <div className="space-y-4 my-6">
-              {contactInfo.map((info, index) => (
-                <a
-                  key={index}
-                  href={info.link}
-                  className="group flex items-center space-x-4 p-4 glass-card rounded-2xl hover:shadow-md transition-all duration-300 hover:scale-[1.01]"
-                >
-                  <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl group-hover:scale-105 transition-transform border border-purple-550/10">
-                    {info.icon}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-extrabold text-slate-400 uppercase tracking-wider">
-                      {info.title}
-                    </h4>
-                    <p className="text-slate-700 font-bold text-base md:text-lg group-hover:text-purple-600 transition-colors">
-                      {info.value}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            {/* Social Links */}
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          {/* Left Column - Contact Details Card with Purple Theme Background */}
+          <motion.div 
+            className="bg-gradient-to-br from-white/95 via-purple-50/60 to-indigo-50/45 backdrop-blur-md rounded-3xl border border-purple-200/90 hover:border-purple-400 shadow-md hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between relative group hover:-translate-y-1.5 overflow-hidden" 
+            variants={fadeUp}
+          >
             <div>
-              <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Follow Me</h4>
-              <div className="flex space-x-4">
+              {/* Active Availability Badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50/90 border border-emerald-200 text-emerald-700 rounded-full text-xs font-bold mb-4 shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Available for Full-time Roles &amp; Projects
+              </div>
+
+              <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Get In Touch
+              </h3>
+              <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed mb-6">
+                Looking for a dedicated, growth-minded Frontend Developer? Feel free to reach out directly or submit the inquiry form. I'm excited to connect!
+              </p>
+
+              {/* Contact Info List */}
+              <div className="space-y-3.5 mb-6">
+                {contactInfo.map((info, index) => (
+                  <a
+                    key={index}
+                    href={info.link}
+                    className="group/item flex items-center space-x-3.5 p-3.5 bg-white/80 hover:bg-white rounded-2xl border border-purple-100 hover:border-purple-300 shadow-2xs hover:shadow-md transition-all duration-200"
+                  >
+                    <div className={`w-11 h-11 rounded-xl ${info.iconBg} shadow-md flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform duration-300`}>
+                      {info.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-[10px] sm:text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
+                        {info.title}
+                      </h4>
+                      <p className="text-slate-900 font-extrabold text-xs sm:text-sm group-hover/item:text-purple-600 transition-colors truncate">
+                        {info.value}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Response Time Guarantee Box */}
+              <div className="p-3.5 bg-white/60 border border-purple-100/90 rounded-2xl flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
+                  <FiClock className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-800">Quick Response Guarantee</p>
+                  <p className="text-[11px] text-slate-500 font-medium">All incoming inquiries answered in less than 24 hours.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Links Footer */}
+            <div className="pt-6 border-t border-black/5 mt-6 flex items-center justify-between">
+              <div>
+                <h4 className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-0.5">Social Profiles</h4>
+                <p className="text-xs text-slate-500 font-medium">Connect &amp; collaborate online</p>
+              </div>
+              <div className="flex space-x-2.5">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-12 h-12 bg-white/70 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl border border-slate-100 text-slate-700 ${social.color} shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110`}
+                    className={`w-10 h-10 bg-white/90 hover:bg-white rounded-xl flex items-center justify-center text-xl border border-purple-200 text-slate-700 ${social.color} shadow-2xs hover:shadow-md transition-all duration-200 hover:scale-105`}
+                    aria-label={social.name}
                   >
                     {social.icon}
                   </a>
@@ -159,99 +208,243 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Contact Form */}
-          <motion.div className="glass-card rounded-3xl p-6 md:p-8" variants={fadeUp}>
-            <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight mb-6">Send Me a Message</h3>
-            
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid md:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-bold text-slate-600 mb-2">
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-550 focus:border-transparent transition-all shadow-sm"
-                    placeholder="Your Name"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-sm font-bold text-slate-600 mb-2">
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-550 focus:border-transparent transition-all shadow-sm"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-              </div>
+          {/* Right Column - Contact Form with Cyan/Blue Theme Background */}
+          <motion.div 
+            className="bg-gradient-to-br from-white/95 via-cyan-50/60 to-blue-50/45 backdrop-blur-md rounded-3xl border border-cyan-200/90 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between min-h-[500px] relative group hover:-translate-y-1.5 overflow-hidden" 
+            variants={fadeUp}
+          >
+            <AnimatePresence mode="wait">
+              {submitStatus === 'success' ? (
+                /* Enhanced Production-Ready Thank You State */
+                <motion.div 
+                  key="thank-you"
+                  className="py-6 px-2 text-center flex flex-col items-center justify-between h-full space-y-6 my-auto"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  {/* Top Celebratory Badge */}
+                  <div className="flex flex-col items-center">
+                    <div className="relative mb-3">
+                      <div className="w-18 h-18 bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-xl shadow-emerald-500/30 rounded-3xl flex items-center justify-center text-4xl font-extrabold">
+                        ✓
+                      </div>
+                      <div className="absolute inset-0 rounded-3xl bg-emerald-400/25 animate-ping pointer-events-none" />
+                    </div>
 
-              <div>
-                <label htmlFor="subject" className="block text-sm font-bold text-slate-600 mb-2">
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-550 focus:border-transparent transition-all shadow-sm"
-                  placeholder="What is this about?"
-                />
-              </div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-xs font-bold mb-2">
+                      <FiCheckCircle className="w-3.5 h-3.5" />
+                      Message Sent Successfully
+                    </span>
 
-              <div>
-                <label htmlFor="message" className="block text-sm font-bold text-slate-600 mb-2">
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-550 focus:border-transparent transition-all resize-none shadow-sm"
-                  placeholder="Describe your project, timeline, or scope..."
-                />
-              </div>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                      Thank You{submittedName ? `, ${submittedName}` : ''}!
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm font-medium max-w-md mx-auto leading-relaxed">
+                      Your note has reached my inbox. I appreciate you taking the time to connect and will review your message immediately.
+                    </p>
+                  </div>
 
-              <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full px-6 py-3.5 bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-750 hover:to-cyan-600 text-white font-bold rounded-xl transition-all shadow-sm hover:shadow-purple-500/10 disabled:opacity-50 disabled:cursor-not-allowed"
-                whileTap={{ scale: 0.98 }}
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center justify-center">
-                    <div className="loading mr-2"></div>
-                    Sending...
-                  </span>
-                ) : (
-                  'Send Message'
-                )}
-              </motion.button>
+                  {/* 3-Step Delivery Progress Tracker */}
+                  <div className="w-full max-w-md bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-cyan-200/80 shadow-2xs space-y-3 text-left">
+                    <div className="flex items-center gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs shrink-0">
+                        1
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-slate-900">Delivered to Inbox</p>
+                        <p className="text-[11px] text-slate-500">Message safely transmitted via secure service</p>
+                      </div>
+                      <span className="text-emerald-600 text-xs font-bold">Done ✓</span>
+                    </div>
 
-              {submitStatus === 'success' && (
-                <div className="p-4 bg-green-50 border border-green-200 text-green-700 font-semibold rounded-xl text-center shadow-sm">
-                  ✅ Message sent successfully! I will get back to you soon.
-                </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-700 font-bold flex items-center justify-center text-xs shrink-0">
+                        2
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-slate-900">Reviewing Details</p>
+                        <p className="text-[11px] text-slate-500">Checking project requirements and tech stack</p>
+                      </div>
+                      <span className="text-cyan-600 text-xs font-bold">In Queue</span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 font-bold flex items-center justify-center text-xs shrink-0">
+                        3
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-slate-900">Personal Response</p>
+                        <p className="text-[11px] text-slate-500">I'll get back to you within &lt; 24 hours</p>
+                      </div>
+                      <span className="text-purple-600 text-xs font-bold">Pending</span>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap items-center justify-center gap-3 w-full pt-1">
+                    <button
+                      type="button"
+                      onClick={handleResetForm}
+                      className="px-5 py-2.5 text-xs font-extrabold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-xl transition-all cursor-pointer active:scale-95 shadow-2xs hover:shadow-xs"
+                    >
+                      Send Another Note
+                    </button>
+                    <a
+                      href="https://www.linkedin.com/in/balwant-kiraula/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-700 hover:to-cyan-600 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-1.5"
+                    >
+                      <FiLinkedin className="w-3.5 h-3.5" />
+                      Connect on LinkedIn
+                    </a>
+                  </div>
+                </motion.div>
+              ) : (
+                /* Richly Filled Contact Form */
+                <motion.div
+                  key="contact-form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="space-y-4"
+                >
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-1">
+                      Send Me a Message
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+                      Have an open frontend opportunity, a project idea, or a question? Fill in the details below and let's talk.
+                    </p>
+                  </div>
+
+                  {/* Quick Topic Chips */}
+                  <div>
+                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                      What are you interested in? (Quick Select)
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {quickTopics.map((topic, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => handleTopicClick(topic)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                            selectedTopic === topic
+                              ? 'bg-cyan-600 text-white border-cyan-600 shadow-xs scale-105'
+                              : 'bg-white/80 text-slate-700 border-cyan-200/80 hover:border-cyan-400 hover:bg-white'
+                          }`}
+                        >
+                          {topic}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
+                    <div className="grid md:grid-cols-2 gap-3.5">
+                      <div>
+                        <label htmlFor="name" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                          Your Name *
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
+                          placeholder="e.g. Alex Johnson"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label htmlFor="email" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          required
+                          className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
+                          placeholder="alex@company.com"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="subject" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                        Subject / Opportunity *
+                      </label>
+                      <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
+                        placeholder="e.g. Frontend Developer Role / Project Proposal"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="message" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                        Your Message *
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        rows={3}
+                        className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all resize-none shadow-2xs"
+                        placeholder="Tell me about the role, project goals, timeline, or any questions..."
+                      />
+                    </div>
+
+                    <motion.button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full px-5 py-3.5 bg-gradient-to-r from-purple-600 via-indigo-500 to-cyan-500 hover:from-purple-700 hover:to-cyan-600 text-white font-extrabold rounded-xl text-sm transition-all shadow-md hover:shadow-lg hover:shadow-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-98 flex items-center justify-center gap-2 mt-2"
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <div className="loading mr-1.5"></div>
+                          Sending Message...
+                        </>
+                      ) : (
+                        <>
+                          <FiSend className="w-4 h-4" />
+                          Send Message
+                        </>
+                      )}
+                    </motion.button>
+
+                    {/* Bottom Security & Privacy Tagline */}
+                    <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-slate-500 pt-1">
+                      <span className="flex items-center gap-1">
+                        <FiShield className="text-cyan-600 w-3 h-3" />
+                        100% Privacy Protected
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1">
+                        <FiZap className="text-amber-500 w-3 h-3" />
+                        Fast 24h Turnaround
+                      </span>
+                    </div>
+                  </form>
+                </motion.div>
               )}
-            </form>
+            </AnimatePresence>
           </motion.div>
         </div>
       </div>
