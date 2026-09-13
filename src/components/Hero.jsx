@@ -359,12 +359,12 @@ const Hero = () => {
             </motion.div>
 
             <motion.div 
-              className="hidden lg:flex absolute top-1/3 -left-6 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-slate-900 z-30 text-2xl"
+              className="hidden lg:flex absolute top-1/3 -left-6 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-slate-950 z-30 text-2xl"
               variants={floatVariants(4.5, 0.5)}
               animate="animate"
               whileHover={{ scale: 1.2 }}
             >
-              <SiNextdotjs />
+              <SiNextdotjs className="text-slate-950 w-6 h-6" />
             </motion.div>
 
             <motion.div 

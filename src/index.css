@@ -216,6 +216,7 @@ body.theme-namastedev ::selection {
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7) !important;
 }
 
+.theme-namastedev .text-slate-950,
 .theme-namastedev .text-slate-900,
 .theme-namastedev .text-slate-800 {
   color: #f8fafc !important;
@@ -314,6 +315,7 @@ body.theme-namastedev ::selection {
 /* Inner inputs, sub-cards, pills & guarantee boxes */
 .theme-namastedev input,
 .theme-namastedev textarea,
+.theme-namastedev [class*="bg-white/95"]:not(footer button):not(footer a):not(nav button),
 .theme-namastedev [class*="bg-white/90"]:not(footer button):not(footer a):not(nav button),
 .theme-namastedev [class*="bg-white/85"],
 .theme-namastedev [class*="bg-white/80"],
