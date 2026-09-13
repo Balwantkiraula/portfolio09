@@ -14,14 +14,14 @@ import {
 } from 'react-icons/si'
 
 const technologies = [
-  { name: 'React', icon: SiReact, color: '#06B6D4', bg: 'hover:border-cyan-400 hover:shadow-cyan-400/25' },
-  { name: 'Next.js', icon: SiNextdotjs, color: '#0f172a', bg: 'hover:border-slate-800 hover:shadow-slate-500/25' },
-  { name: 'JavaScript', icon: SiJavascript, color: '#FACC15', bg: 'hover:border-yellow-400 hover:shadow-yellow-400/25' },
-  { name: 'HTML5', icon: SiHtml5, color: '#EA580C', bg: 'hover:border-orange-500 hover:shadow-orange-400/25' },
-  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8', bg: 'hover:border-sky-400 hover:shadow-sky-400/25' },
-  { name: 'Node.js', icon: SiNodedotjs, color: '#22C55E', bg: 'hover:border-green-500 hover:shadow-green-400/25' },
-  { name: 'Express', icon: SiExpress, color: '#334155', bg: 'hover:border-slate-600 hover:shadow-slate-400/25' },
-  { name: 'Postman', icon: SiPostman, color: '#FF6C37', bg: 'hover:border-orange-500 hover:shadow-orange-400/25' }
+  { name: 'React', icon: SiReact, color: '#00D8FF', bg: 'hover:border-cyan-400 hover:shadow-cyan-400/30' },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF', bg: 'hover:border-white hover:shadow-white/30' },
+  { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E', bg: 'hover:border-yellow-400 hover:shadow-yellow-400/30' },
+  { name: 'HTML5', icon: SiHtml5, color: '#FF5722', bg: 'hover:border-orange-500 hover:shadow-orange-500/30' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8', bg: 'hover:border-sky-400 hover:shadow-sky-400/30' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#22C55E', bg: 'hover:border-green-400 hover:shadow-green-400/30' },
+  { name: 'Express', icon: SiExpress, color: '#F1F5F9', bg: 'hover:border-slate-300 hover:shadow-slate-300/30' },
+  { name: 'Postman', icon: SiPostman, color: '#FF6C37', bg: 'hover:border-orange-500 hover:shadow-orange-500/30' }
 ]
 
 const About = () => {
@@ -125,10 +125,10 @@ const About = () => {
           </motion.div>
 
           {/* Right Column - Large Profile Image with Circular Technology Orbit & Stats */}
-          <motion.div className="space-y-6 w-full max-w-full overflow-hidden" variants={container}>
+          <motion.div className="space-y-6 w-full max-w-full overflow-visible" variants={container}>
             {/* Circular Orbiting Technologies Container with Large Image */}
             <motion.div className="relative flex items-center justify-center py-2" variants={fadeUp}>
-              {/* Outer Orbit Track Container */}
+              {/* Outer Orbit Track Container (Original Width Restored) */}
               <div className="relative w-[280px] h-[280px] min-[380px]:w-[320px] min-[380px]:h-[320px] sm:w-[390px] sm:h-[390px] md:w-[440px] md:h-[440px] flex items-center justify-center">
                 
                 {/* Orbit Guideline Ring SVG */}
@@ -137,12 +137,12 @@ const About = () => {
                   <circle
                     cx="250"
                     cy="250"
-                    r="230"
+                    r="238"
                     fill="none"
                     stroke="url(#orbitGradient)"
                     strokeWidth="2"
                     strokeDasharray="7 7"
-                    className="opacity-55"
+                    className="opacity-60"
                   />
                   {/* Secondary inner ring */}
                   <circle
@@ -150,20 +150,20 @@ const About = () => {
                     cy="250"
                     r="200"
                     fill="none"
-                    stroke="rgba(168, 85, 247, 0.12)"
+                    stroke="rgba(245, 158, 11, 0.18)"
                     strokeWidth="1.5"
                     strokeDasharray="4 4"
                   />
                   <defs>
                     <linearGradient id="orbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#9333ea" stopOpacity="0.75" />
-                      <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.75" />
-                      <stop offset="100%" stopColor="#ec4899" stopOpacity="0.75" />
+                      <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.8" />
+                      <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.8" />
+                      <stop offset="100%" stopColor="#ec4899" stopOpacity="0.8" />
                     </linearGradient>
                   </defs>
                 </svg>
 
-                {/* Rotating Orbit Layer with Technologies */}
+                {/* Rotating Orbit Layer with Technologies (Rendered on top with z-30) */}
                 <motion.div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   animate={{ rotate: 360 }}
@@ -176,7 +176,7 @@ const About = () => {
                   {technologies.map((tech, index) => {
                     const total = technologies.length
                     const angle = (index / total) * 2 * Math.PI
-                    const radius = 46
+                    const radius = 48
                     const left = 50 + radius * Math.cos(angle)
                     const top = 50 + radius * Math.sin(angle)
                     const IconComponent = tech.icon
@@ -184,7 +184,7 @@ const About = () => {
                     return (
                       <div
                         key={tech.name}
-                        className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto z-20"
+                        className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto z-30"
                         style={{ left: `${left}%`, top: `${top}%` }}
                       >
                         {/* Counter-rotate each icon so it always stays upright */}
@@ -197,18 +197,21 @@ const About = () => {
                           }}
                         >
                           <motion.div
-                            className={`group relative w-8 h-8 min-[380px]:w-10 min-[380px]:h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/90 flex items-center justify-center cursor-pointer transition-all duration-300 ${tech.bg}`}
+                            className={`group relative w-8 h-8 min-[380px]:w-10 min-[380px]:h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 bg-[#111625] dark:bg-[#111625] rounded-xl sm:rounded-2xl shadow-2xl border border-slate-700/90 hover:border-amber-400 flex items-center justify-center cursor-pointer transition-all duration-300 ${tech.bg}`}
                             whileHover={{ scale: 1.25, zIndex: 50 }}
                             onHoverStart={() => setHoveredTech(tech.name)}
                             onHoverEnd={() => setHoveredTech(null)}
+                            style={{
+                              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.65)'
+                            }}
                           >
                             <IconComponent
-                              className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl transition-transform duration-300 group-hover:scale-110"
+                              className="text-base min-[380px]:text-lg sm:text-2xl md:text-3xl transition-transform duration-300 group-hover:scale-110 drop-shadow-md"
                               style={{ color: tech.color }}
                             />
 
                             {/* Tech Name Tooltip */}
-                            <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-slate-900/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-bold rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-lg z-50">
+                            <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-slate-950/95 border border-slate-700/80 text-white text-[10px] sm:text-[11px] font-bold rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-xl z-50">
                               {tech.name}
                             </span>
                           </motion.div>
@@ -218,7 +221,7 @@ const About = () => {
                   })}
                 </motion.div>
 
-                {/* Big Center Profile Image */}
+                {/* Big Center Profile Image (Original dimensions preserved) */}
                 <div className="relative z-10 w-48 h-48 min-[380px]:w-56 min-[380px]:h-56 sm:w-68 sm:h-68 md:w-[300px] md:h-[300px] rounded-[1.5rem] sm:rounded-[2.25rem] overflow-hidden shadow-2xl border-4 sm:border-6 border-white/90 bg-white/40 backdrop-blur-sm group">
                   <img
                     src={profileImage}
