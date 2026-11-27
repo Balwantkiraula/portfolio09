@@ -6,12 +6,11 @@ import { SiNextdotjs, SiTailwindcss, SiTypescript } from 'react-icons/si'
 import { FiCopy, FiCheck, FiMail, FiArrowRight, FiTerminal, FiCode, FiLayers, FiCheckCircle } from 'react-icons/fi'
 
 const TEXTS = [
-  'React.js Developer',
-  'Next.js Specialist',
-  'Frontend Engineer',
-  'UI/UX Craftsman',
   'JavaScript Developer',
-  'Problem Solver'
+  'React.js Developer',
+  'Next.js Developer',
+  'MERN Stack Developer',
+  'Full Stack Developer'
 ]
 
 const Hero = () => {
