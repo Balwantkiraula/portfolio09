@@ -8,6 +8,7 @@ import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Education from './components/Education'
+import WhatsAppButton from './components/WhatsAppButton'
 import { ThemeProvider } from './context/ThemeContext'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Contact />
         </main>
         <Footer />
+        <WhatsAppButton />
       </div>
     </ThemeProvider>
   )

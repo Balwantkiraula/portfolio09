@@ -4,6 +4,7 @@ import profileImage from '../assets/1757647829086.jpg'
 import { FaReact, FaJsSquare, FaBolt, FaCodeBranch, FaGithub, FaLinkedin } from 'react-icons/fa'
 import { SiNextdotjs, SiTailwindcss, SiTypescript } from 'react-icons/si'
 import { FiCopy, FiCheck, FiMail, FiArrowRight, FiTerminal, FiCode, FiLayers, FiCheckCircle } from 'react-icons/fi'
+import { WHATSAPP_URL } from './WhatsAppButton'
 
 const TEXTS = [
   'JavaScript Developer',
@@ -285,16 +286,17 @@ const Hero = () => {
                 <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </motion.button>
 
-              <motion.button
-                type="button"
-                onClick={() => scrollToSection('contact')}
+              <motion.a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto px-7 py-3.5 bg-white/90 hover:bg-white text-slate-800 font-bold rounded-full border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 flex justify-center items-center gap-2 transition-all cursor-pointer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <FiMail className="text-purple-600 w-4 h-4" />
                 Get In Touch
-              </motion.button>
+              </motion.a>
 
               <motion.button
                 type="button"
