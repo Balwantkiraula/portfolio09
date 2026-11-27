@@ -34,14 +34,14 @@ const Hero = () => {
 
     const timeout = setTimeout(() => {
       const current = TEXTS[currentText]
-      
+
       if (!isDeleting && displayText === current) {
         setTimeout(() => setIsDeleting(true), pauseTime)
       } else if (isDeleting && displayText === '') {
         setIsDeleting(false)
         setCurrentText((prev) => (prev + 1) % TEXTS.length)
       } else {
-        setDisplayText(isDeleting 
+        setDisplayText(isDeleting
           ? current.substring(0, displayText.length - 1)
           : current.substring(0, displayText.length + 1)
         )
@@ -67,9 +67,9 @@ const Hero = () => {
   const runTerminalCommand = (cmdText) => {
     if (isTyping) return
     setIsTyping(true)
-    
+
     setTerminalOutput(prev => [...prev, { type: 'input', text: '' }])
-    
+
     let currentCommand = ''
     let index = 0
     const interval = setInterval(() => {
@@ -83,7 +83,7 @@ const Hero = () => {
         index++
       } else {
         clearInterval(interval)
-        
+
         setTimeout(() => {
           let outputText = []
           if (cmdText === 'npm run dev') {
@@ -111,7 +111,7 @@ const Hero = () => {
           } else {
             outputText = ['  Command executed successfully.']
           }
-          
+
           setTerminalOutput(prev => [
             ...prev,
             ...outputText.map(line => ({ type: 'output', text: line }))
@@ -161,20 +161,20 @@ const Hero = () => {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" aria-hidden="true"></div>
 
       {/* Dynamic Ambient Blur Glows */}
-      <motion.div 
-        className="absolute top-10 left-5 w-72 h-72 bg-[#ffe4d9]/35 rounded-full blur-3xl pointer-events-none" 
+      <motion.div
+        className="absolute top-10 left-5 w-72 h-72 bg-[#ffe4d9]/35 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
         animate={{ x: [0, 25, -25, 0], y: [0, -25, 25, 0] }}
         transition={{ repeat: Infinity, duration: 22, ease: "easeInOut" }}
       />
-      <motion.div 
-        className="absolute top-28 right-10 w-96 h-96 bg-[#e8dbff]/30 rounded-full blur-3xl pointer-events-none" 
+      <motion.div
+        className="absolute top-28 right-10 w-96 h-96 bg-[#e8dbff]/30 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
         animate={{ x: [0, -30, 30, 0], y: [0, 30, -30, 0] }}
         transition={{ repeat: Infinity, duration: 26, ease: "easeInOut" }}
       />
-      <motion.div 
-        className="absolute bottom-10 left-1/3 w-80 h-80 bg-[#cff5fc]/40 rounded-full blur-3xl pointer-events-none" 
+      <motion.div
+        className="absolute bottom-10 left-1/3 w-80 h-80 bg-[#cff5fc]/40 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
         animate={{ x: [0, 30, -30, 0], y: [0, 30, -30, 0] }}
         transition={{ repeat: Infinity, duration: 20, ease: "easeInOut" }}
@@ -183,18 +183,18 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center">
         {/* Main Content Grid */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
+
           {/* Left Column: Aligned Hero Content & CTAs */}
-          <motion.div 
+          <motion.div
             className="col-span-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left w-full"
             variants={containerVariants}
           >
             {/* Top Status Capsule Pill */}
-            <motion.div 
-              variants={itemVariants} 
+            <motion.div
+              variants={itemVariants}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5 w-full"
             >
-              <div 
+              <div
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/90 backdrop-blur-md border border-purple-200 text-purple-700 rounded-full text-xs font-bold shadow-2xs cursor-default hover:scale-105 transition-transform"
               >
                 <span className="relative flex h-2 w-2">
@@ -209,7 +209,7 @@ const Hero = () => {
             </motion.div>
 
             {/* Profile Image for Mobile / Tablet */}
-            <motion.div 
+            <motion.div
               className="relative w-28 h-28 mb-5 lg:hidden group mx-auto"
               variants={itemVariants}
             >
@@ -224,8 +224,8 @@ const Hero = () => {
               <span className="block text-xs sm:text-base font-bold uppercase tracking-widest text-slate-500 mb-1">
                 Frontend Developer
               </span>
-              <h1 
-                id="hero-heading" 
+              <h1
+                id="hero-heading"
                 className="text-3.5xl min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-3 sm:mb-4"
               >
                 <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
@@ -246,17 +246,17 @@ const Hero = () => {
             </motion.div>
 
             {/* Description Summary */}
-            <motion.p 
+            <motion.p
               className="text-base sm:text-lg text-slate-600 mb-6 max-w-xl leading-relaxed font-medium w-full"
               variants={itemVariants}
             >
-              Passionate about creating modern, high-performance web applications. 
+              Passionate about creating modern, high-performance web applications.
               I specialize in turning Figma designs into pixel-perfect, responsive React &amp; Next.js experiences with clean architecture.
             </motion.p>
 
             {/* Quick Proof Pills */}
-            <motion.div 
-              variants={itemVariants} 
+            <motion.div
+              variants={itemVariants}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 border border-purple-200/90 text-purple-700 text-xs font-bold rounded-lg shadow-2xs">
@@ -271,11 +271,11 @@ const Hero = () => {
             </motion.div>
 
             {/* Action Buttons */}
-            <motion.div 
-              className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center lg:justify-start items-center w-full" 
+            <motion.div
+              className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center lg:justify-start items-center w-full"
               variants={itemVariants}
             >
-              <motion.button 
+              <motion.button
                 type="button"
                 onClick={() => scrollToSection('projects')}
                 className="group relative w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-purple-600 via-indigo-500 to-cyan-500 rounded-full font-bold text-white shadow-md hover:shadow-lg hover:shadow-cyan-500/20 flex justify-center items-center gap-2 cursor-pointer"
@@ -285,8 +285,8 @@ const Hero = () => {
                 Explore Projects
                 <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </motion.button>
-              
-              <motion.button 
+
+              <motion.button
                 type="button"
                 onClick={() => scrollToSection('contact')}
                 className="w-full sm:w-auto px-7 py-3.5 bg-white/90 hover:bg-white text-slate-800 font-bold rounded-full border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 flex justify-center items-center gap-2 transition-all cursor-pointer"
@@ -297,15 +297,14 @@ const Hero = () => {
                 Get In Touch
               </motion.button>
 
-              <motion.button 
+              <motion.button
                 type="button"
                 onClick={copyEmailToClipboard}
                 title="Copy email address"
-                className={`w-full sm:w-auto px-5 py-3.5 rounded-full font-bold shadow-2xs border flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  copied 
-                    ? 'bg-emerald-500 border-emerald-600 text-white shadow-md' 
+                className={`w-full sm:w-auto px-5 py-3.5 rounded-full font-bold shadow-2xs border flex items-center justify-center gap-2 transition-all cursor-pointer ${copied
+                    ? 'bg-emerald-500 border-emerald-600 text-white shadow-md'
                     : 'bg-white/80 hover:bg-white border-slate-200 text-slate-700'
-                }`}
+                  }`}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -324,17 +323,17 @@ const Hero = () => {
             {/* Social Profile Links Under CTAs */}
             <motion.div variants={itemVariants} className="flex items-center gap-3 pt-6">
               <span className="text-xs font-bold text-slate-500">Profiles:</span>
-              <a 
-                href="https://github.com/Balwantkiraula" 
-                target="_blank" 
+              <a
+                href="https://github.com/Balwantkiraula"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 hover:bg-white border border-slate-200 text-slate-700 hover:text-purple-600 rounded-lg text-xs font-bold shadow-2xs transition-all hover:scale-105"
               >
                 <FaGithub /> GitHub
               </a>
-              <a 
-                href="https://www.linkedin.com/in/balwant-kiraula/" 
-                target="_blank" 
+              <a
+                href="https://www.linkedin.com/in/balwant-kiraula/"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 hover:bg-white border border-slate-200 text-slate-700 hover:text-cyan-600 rounded-lg text-xs font-bold shadow-2xs transition-all hover:scale-105"
               >
@@ -344,12 +343,12 @@ const Hero = () => {
           </motion.div>
 
           {/* Right Column: VS Code / IDE Interactive Window */}
-          <motion.div 
+          <motion.div
             className="col-span-1 lg:col-span-5 flex justify-center items-center relative pt-4 lg:pt-0 w-full"
             variants={itemVariants}
           >
             {/* Floating Orbiting Tech Bubbles around IDE */}
-            <motion.div 
+            <motion.div
               className="hidden lg:flex absolute -top-5 -right-3 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-cyan-500 z-30 text-2xl"
               variants={floatVariants(4)}
               animate="animate"
@@ -358,7 +357,7 @@ const Hero = () => {
               <FaReact style={{ animation: 'spin 12s linear infinite' }} />
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="hidden lg:flex absolute top-1/3 -left-6 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-slate-950 z-30 text-2xl"
               variants={floatVariants(4.5, 0.5)}
               animate="animate"
@@ -367,7 +366,7 @@ const Hero = () => {
               <SiNextdotjs className="text-slate-950 w-6 h-6" />
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="hidden lg:flex absolute bottom-1/4 -right-6 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-yellow-500 z-30 text-2xl"
               variants={floatVariants(5, 1)}
               animate="animate"
@@ -376,7 +375,7 @@ const Hero = () => {
               <FaJsSquare />
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="hidden lg:flex absolute -bottom-5 left-1/4 w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md items-center justify-center border border-slate-200 shadow-lg text-sky-400 z-30 text-2xl"
               variants={floatVariants(3.8, 1.5)}
               animate="animate"
@@ -387,7 +386,7 @@ const Hero = () => {
 
             {/* IDE Mockup Card Container */}
             <div className="relative w-full max-w-[480px]">
-              <motion.div 
+              <motion.div
                 className="relative w-full bg-slate-900 rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden z-10 text-slate-200"
                 initial={{ opacity: 0, scale: 0.95, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -401,37 +400,35 @@ const Hero = () => {
                     <span className="w-3 h-3 rounded-full bg-amber-500/90 block shadow-xs"></span>
                     <span className="w-3 h-3 rounded-full bg-emerald-500/90 block shadow-xs"></span>
                   </div>
-                  
+
                   {/* Tab Switchers */}
                   <div className="flex gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
-                    <button 
+                    <button
                       onClick={() => setActiveTab('editor')}
-                      className={`px-3 py-1 text-[11px] font-mono font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
-                        activeTab === 'editor' 
-                          ? 'bg-slate-800 text-cyan-300 shadow-xs' 
+                      className={`px-3 py-1 text-[11px] font-mono font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${activeTab === 'editor'
+                          ? 'bg-slate-800 text-cyan-300 shadow-xs'
                           : 'text-slate-400 hover:text-slate-200'
-                      }`}
+                        }`}
                     >
                       <FiCode className="text-cyan-400" /> developer.tsx
                     </button>
-                    <button 
+                    <button
                       onClick={() => setActiveTab('terminal')}
-                      className={`px-3 py-1 text-[11px] font-mono font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
-                        activeTab === 'terminal' 
-                          ? 'bg-slate-800 text-emerald-300 shadow-xs' 
+                      className={`px-3 py-1 text-[11px] font-mono font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${activeTab === 'terminal'
+                          ? 'bg-slate-800 text-emerald-300 shadow-xs'
                           : 'text-slate-400 hover:text-slate-200'
-                      }`}
+                        }`}
                     >
                       <FiTerminal className="text-emerald-400" /> terminal.sh
                     </button>
                   </div>
-                  
+
                   {/* Active Indicator */}
                   <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest hidden sm:inline">
                     VS Code
                   </span>
                 </div>
-                
+
                 {/* Tab Content 1: Rich Syntax-Highlighted Code */}
                 {activeTab === 'editor' ? (
                   <div className="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-relaxed text-left overflow-x-auto bg-slate-900 min-h-[290px]">
@@ -493,36 +490,36 @@ const Hero = () => {
                   <div className="p-4 font-mono text-[10px] sm:text-xs text-left min-h-[290px] flex flex-col justify-between bg-slate-950">
                     <div className="space-y-1.5 overflow-y-auto max-h-[190px] pr-1">
                       {terminalOutput.map((line, idx) => (
-                        <div 
-                          key={idx} 
+                        <div
+                          key={idx}
                           className={line.type === 'input' ? 'text-cyan-400 font-bold' : 'text-emerald-400'}
                         >
                           {line.type === 'input' ? `$ ${line.text}` : line.text}
                         </div>
                       ))}
                     </div>
-                    
+
                     {/* Quick Command Launcher */}
                     <div className="border-t border-slate-800 pt-3 mt-2 select-none">
                       <div className="text-[10px] text-slate-400 mb-2 font-bold uppercase tracking-wider flex items-center gap-1.5">
                         <FiTerminal className="text-cyan-400" /> Run Quick Script:
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <button 
+                        <button
                           onClick={() => runTerminalCommand('npm run dev')}
                           disabled={isTyping}
                           className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-[10px] text-cyan-300 font-bold cursor-pointer disabled:opacity-50 transition-colors"
                         >
                           npm run dev
                         </button>
-                        <button 
+                        <button
                           onClick={() => runTerminalCommand('cat skills.json')}
                           disabled={isTyping}
                           className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-[10px] text-yellow-300 font-bold cursor-pointer disabled:opacity-50 transition-colors"
                         >
                           cat skills.json
                         </button>
-                        <button 
+                        <button
                           onClick={() => runTerminalCommand('git status')}
                           disabled={isTyping}
                           className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-[10px] text-pink-300 font-bold cursor-pointer disabled:opacity-50 transition-colors"
@@ -548,7 +545,7 @@ const Hero = () => {
               </motion.div>
 
               {/* Sleek Floating Author Badge (cleanly placed without obscuring code) */}
-              <motion.div 
+              <motion.div
                 className="hidden sm:flex absolute -bottom-6 -right-4 z-20 items-center gap-3 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 pr-4 border border-slate-200 shadow-xl"
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -567,12 +564,12 @@ const Hero = () => {
         </div>
 
         {/* Developer Key-Stats Ribbon at the Bottom */}
-        <motion.div 
+        <motion.div
           className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 md:mt-18 lg:mt-20"
           variants={itemVariants}
         >
           {/* Card 1: Expertise */}
-          <motion.div 
+          <motion.div
             className="group relative bg-gradient-to-br from-white/95 via-purple-50/50 to-indigo-50/40 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-purple-200/80 hover:border-purple-400 shadow-md hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300 flex items-center gap-4 overflow-hidden cursor-pointer"
             whileHover={{ y: -5, scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
@@ -581,7 +578,7 @@ const Hero = () => {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 via-purple-500 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-purple-500/30 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 flex-shrink-0">
               <FaReact style={{ animation: 'spin 12s linear infinite' }} />
             </div>
-            
+
             <div className="text-left flex-1 min-w-0">
               <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-100/90 text-purple-700 border border-purple-200 mb-1">
                 Expertise
@@ -596,7 +593,7 @@ const Hero = () => {
           </motion.div>
 
           {/* Card 2: Focus */}
-          <motion.div 
+          <motion.div
             className="group relative bg-gradient-to-br from-white/95 via-cyan-50/50 to-blue-50/40 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-cyan-200/80 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 flex items-center gap-4 overflow-hidden cursor-pointer"
             whileHover={{ y: -5, scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
@@ -605,7 +602,7 @@ const Hero = () => {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 via-cyan-400 to-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-cyan-500/30 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300 flex-shrink-0">
               <FaBolt />
             </div>
-            
+
             <div className="text-left flex-1 min-w-0">
               <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-100/90 text-cyan-700 border border-cyan-200 mb-1">
                 Focus
@@ -620,7 +617,7 @@ const Hero = () => {
           </motion.div>
 
           {/* Card 3: Workflows */}
-          <motion.div 
+          <motion.div
             className="group relative bg-gradient-to-br from-white/95 via-emerald-50/50 to-teal-50/40 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-emerald-200/80 hover:border-emerald-400 shadow-md hover:shadow-xl hover:shadow-emerald-500/15 transition-all duration-300 flex items-center gap-4 overflow-hidden cursor-pointer"
             whileHover={{ y: -5, scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
@@ -629,7 +626,7 @@ const Hero = () => {
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 via-emerald-400 to-teal-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-emerald-500/30 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 flex-shrink-0">
               <FaCodeBranch />
             </div>
-            
+
             <div className="text-left flex-1 min-w-0">
               <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100/90 text-emerald-700 border border-emerald-200 mb-1">
                 Workflows

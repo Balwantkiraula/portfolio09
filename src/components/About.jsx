@@ -130,7 +130,7 @@ const About = () => {
             <motion.div className="relative flex items-center justify-center py-2" variants={fadeUp}>
               {/* Outer Orbit Track Container (Original Width Restored) */}
               <div className="relative w-[280px] h-[280px] min-[380px]:w-[320px] min-[380px]:h-[320px] sm:w-[390px] sm:h-[390px] md:w-[440px] md:h-[440px] flex items-center justify-center">
-                
+
                 {/* Orbit Guideline Ring SVG */}
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 500">
                   {/* Outer glowing orbital path */}

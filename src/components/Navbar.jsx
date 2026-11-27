@@ -17,7 +17,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
-      
+
       // Update active section based on scroll position
       const sections = ['home', 'about', 'education', 'skills', 'projects', 'contact']
       const scrollPosition = window.scrollY + 100
@@ -62,34 +62,33 @@ const Navbar = () => {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/75 backdrop-blur-md shadow-sm border-b border-slate-200/50' 
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
+          ? 'bg-white/75 backdrop-blur-md shadow-sm border-b border-slate-200/50'
           : 'bg-transparent'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <motion.div 
+          <motion.div
             className="flex items-center space-x-3 cursor-pointer"
             onClick={() => scrollToSection('home')}
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15, duration: 0.5 }}
           >
-            <motion.div 
+            <motion.div
               className={`w-10 h-10 rounded-xl overflow-hidden shadow-sm border ${isNamasteDev ? 'border-amber-500/40 shadow-amber-500/20' : 'border-white/50'}`}
               whileHover={{ rotate: 5, scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
-              <img 
-                src={profileImage} 
-                alt="Balwant Kiraula" 
+              <img
+                src={profileImage}
+                alt="Balwant Kiraula"
                 className="w-full h-full object-cover"
               />
             </motion.div>
-            <motion.span 
+            <motion.span
               className="text-xl font-extrabold text-slate-900 tracking-tight"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -109,11 +108,10 @@ const Navbar = () => {
                     type="button"
                     onClick={() => scrollToSection(item.id)}
                     aria-current={activeSection === item.id ? 'true' : undefined}
-                    className={`relative px-1 py-2 text-sm font-semibold transition-all duration-300 hover:text-purple-600 ${
-                      activeSection === item.id
+                    className={`relative px-1 py-2 text-sm font-semibold transition-all duration-300 hover:text-purple-600 ${activeSection === item.id
                         ? 'text-purple-600 font-bold'
                         : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                      }`}
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.96 }}
                     initial={{ opacity: 0, y: -6 }}
@@ -122,7 +120,7 @@ const Navbar = () => {
                   >
                     {item.label}
                     {activeSection === item.id && (
-                      <motion.span 
+                      <motion.span
                         layoutId="active-underline"
                         className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full"
                         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
@@ -136,11 +134,10 @@ const Navbar = () => {
               <motion.button
                 type="button"
                 onClick={toggleTheme}
-                className={`relative px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
-                  isNamasteDev 
-                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25 shadow-amber-500/10' 
+                className={`relative px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${isNamasteDev
+                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25 shadow-amber-500/10'
                     : 'bg-white/90 border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-300 hover:bg-white'
-                }`}
+                  }`}
                 whileHover={{ scale: 1.05, y: -1 }}
                 whileTap={{ scale: 0.95 }}
                 title={`Switch to ${isNamasteDev ? 'Light Theme' : 'Dev Theme'}`}
@@ -189,18 +186,17 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              className={`p-2 rounded-xl text-xs font-bold border ${
-                isNamasteDev 
-                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-400' 
+              className={`p-2 rounded-xl text-xs font-bold border ${isNamasteDev
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-400'
                   : 'bg-white border-slate-200 text-slate-700'
-              }`}
+                }`}
               aria-label="Toggle Theme"
               title={`Switch to ${isNamasteDev ? 'Light Theme' : 'Dev Theme'}`}
             >
               {isNamasteDev ? <FiSun className="text-base" /> : <FaFire className="text-orange-500 text-base" />}
             </button>
 
-            <motion.button 
+            <motion.button
               type="button"
               className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-550 rounded-md p-1.5"
               whileTap={{ scale: 0.9 }}
@@ -226,14 +222,13 @@ const Navbar = () => {
 
       {/* Mobile menu panel */}
       {mobileOpen && (
-        <div 
-          id="mobile-nav-panel" 
-          className={`md:hidden backdrop-blur-xl border-t shadow-2xl ${
-            isNamasteDev 
-              ? 'bg-[#090a0f]/98 border-amber-500/20 text-slate-100' 
+        <div
+          id="mobile-nav-panel"
+          className={`md:hidden backdrop-blur-xl border-t shadow-2xl ${isNamasteDev
+              ? 'bg-[#090a0f]/98 border-amber-500/20 text-slate-100'
               : 'bg-white/95 border-slate-100 text-slate-900'
-          }`} 
-          role="region" 
+            }`}
+          role="region"
           aria-label="Mobile sections"
         >
           <div className="px-4 py-3 space-y-1">
@@ -243,11 +238,10 @@ const Navbar = () => {
                 type="button"
                 onClick={() => scrollToSection(item.id)}
                 aria-current={activeSection === item.id ? 'true' : undefined}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
-                  activeSection === item.id 
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${activeSection === item.id
                     ? (isNamasteDev ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30' : 'text-purple-600 bg-purple-50')
                     : (isNamasteDev ? 'text-slate-300 hover:text-amber-300 hover:bg-slate-800/40' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50')
-                }`}
+                  }`}
               >
                 {item.label}
               </button>
@@ -258,11 +252,10 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className={`w-full text-center px-4 py-2.5 rounded-full font-bold text-sm mb-2 border flex items-center justify-center gap-2 ${
-                  isNamasteDev 
-                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25' 
+                className={`w-full text-center px-4 py-2.5 rounded-full font-bold text-sm mb-2 border flex items-center justify-center gap-2 ${isNamasteDev
+                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25'
                     : 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
-                }`}
+                  }`}
               >
                 {isNamasteDev ? (
                   <>
