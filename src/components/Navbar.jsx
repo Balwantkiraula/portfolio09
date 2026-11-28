@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, LayoutGroup, AnimatePresence } from 'framer-motion'
 import profileImage from '../assets/1757647829086.jpg'
 import { FiDownload, FiSun, FiHome, FiUser, FiBookOpen, FiCode, FiFolder, FiMail } from 'react-icons/fi'
@@ -13,6 +13,8 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home')
   const [mobileOpen, setMobileOpen] = useState(false)
   const { theme, toggleTheme, isNamasteDev } = useTheme()
+  const menuRef = useRef(null)
+  const toggleBtnRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,8 +63,22 @@ const Navbar = () => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileOpen(false)
     }
+    const handlePointerDown = (e) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(e.target) &&
+        toggleBtnRef.current &&
+        !toggleBtnRef.current.contains(e.target)
+      ) {
+        setMobileOpen(false)
+      }
+    }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
   }, [mobileOpen])
 
   return (
@@ -206,6 +222,7 @@ const Navbar = () => {
             </button>
 
             <motion.button
+              ref={toggleBtnRef}
               type="button"
               className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-550 rounded-md p-1.5"
               whileTap={{ scale: 0.9 }}
@@ -243,6 +260,7 @@ const Navbar = () => {
               aria-hidden="true"
             />
             <motion.div
+              ref={menuRef}
               id="mobile-nav-panel"
               initial={{ opacity: 0, scale: 0.94, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
