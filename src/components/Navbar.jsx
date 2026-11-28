@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { motion, LayoutGroup } from 'framer-motion'
+import { motion, LayoutGroup, AnimatePresence } from 'framer-motion'
 import profileImage from '../assets/1757647829086.jpg'
-import { FiDownload, FiSun } from 'react-icons/fi'
+import { FiDownload, FiSun, FiHome, FiUser, FiBookOpen, FiCode, FiFolder, FiMail } from 'react-icons/fi'
 import { FaFire } from 'react-icons/fa'
 import { useTheme } from '../context/ThemeContext'
 
@@ -48,13 +48,22 @@ const Navbar = () => {
   }
 
   const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'education', label: 'Education' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'home', label: 'Home', icon: FiHome },
+    { id: 'about', label: 'About', icon: FiUser },
+    { id: 'education', label: 'Education', icon: FiBookOpen },
+    { id: 'skills', label: 'Skills', icon: FiCode },
+    { id: 'projects', label: 'Projects', icon: FiFolder },
+    { id: 'contact', label: 'Contact', icon: FiMail }
   ]
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mobileOpen])
 
   return (
     <motion.nav
@@ -220,74 +229,121 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile menu panel */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-panel"
-          className={`md:hidden backdrop-blur-xl border-t shadow-2xl ${isNamasteDev
-              ? 'bg-[#090a0f]/98 border-amber-500/20 text-slate-100'
-              : 'bg-white/95 border-slate-100 text-slate-900'
-            }`}
-          role="region"
-          aria-label="Mobile sections"
-        >
-          <div className="px-4 py-3 space-y-1">
-            {navItems.map(item => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                aria-current={activeSection === item.id ? 'true' : undefined}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${activeSection === item.id
-                    ? (isNamasteDev ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30' : 'text-purple-600 bg-purple-50')
-                    : (isNamasteDev ? 'text-slate-300 hover:text-amber-300 hover:bg-slate-800/40' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50')
-                  }`}
-              >
-                {item.label}
-              </button>
-            ))}
+      {/* Compact Floating Mobile Menu Popover */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px] md:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              id="mobile-nav-panel"
+              initial={{ opacity: 0, scale: 0.94, y: -8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: -8 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+              style={{ transformOrigin: 'top right' }}
+              className={`fixed top-[4.5rem] right-3 z-50 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2.5 backdrop-blur-xl md:hidden ${
+                isNamasteDev
+                  ? 'bg-[#0d111a]/95 border border-amber-500/25 shadow-[0_20px_50px_rgba(0,0,0,0.75)] text-slate-100'
+                  : 'bg-white/95 border border-slate-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.16)] text-slate-900'
+              }`}
+              role="region"
+              aria-label="Mobile sections"
+            >
+              <div className="space-y-0.5">
+                {navItems.map((item) => {
+                  const Icon = item.icon
+                  const isActive = activeSection === item.id
 
-            {/* Mobile Theme Toggle */}
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={`w-full text-center px-4 py-2.5 rounded-full font-bold text-sm mb-2 border flex items-center justify-center gap-2 ${isNamasteDev
-                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-400 hover:bg-amber-500/25'
-                    : 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
-                  }`}
-              >
-                {isNamasteDev ? (
-                  <>
-                    <FiSun className="text-base" /> Switch to Light Mode
-                  </>
-                ) : (
-                  <>
-                    <FaFire className="text-base text-orange-500" /> Switch to Dev Theme
-                  </>
-                )}
-              </button>
-            </div>
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                        isActive
+                          ? isNamasteDev
+                            ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30'
+                            : 'text-purple-600 bg-purple-50 border border-purple-200/70'
+                          : isNamasteDev
+                            ? 'text-slate-300 hover:text-amber-300 hover:bg-slate-800/60 border border-transparent'
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 border border-transparent'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span>{item.label}</span>
+                      </span>
+                      {isActive && (
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isNamasteDev ? 'bg-amber-400' : 'bg-purple-600'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
 
-            {/* Mobile Resume CTA */}
-            <div>
-              <button
-                onClick={() => {
-                  const link = document.createElement('a')
-                  link.href = '/BALWANT_resume.pdf'
-                  link.download = 'BALWANT_resume.pdf'
-                  document.body.appendChild(link)
-                  link.click()
-                  document.body.removeChild(link)
-                }}
-                className="w-full text-center px-4 py-2.5 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full font-bold text-white text-sm"
-              >
-                Download Resume
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div
+                className={`my-2 border-t ${
+                  isNamasteDev ? 'border-amber-500/15' : 'border-slate-200/80'
+                }`}
+              />
+
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl font-bold text-xs border transition-all ${
+                    isNamasteDev
+                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20'
+                      : 'bg-orange-50/80 border-orange-200 text-orange-700 hover:bg-orange-100'
+                  }`}
+                >
+                  {isNamasteDev ? (
+                    <>
+                      <FiSun className="w-3.5 h-3.5" />
+                      <span>Switch to Light Mode</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaFire className="w-3.5 h-3.5 text-orange-500" />
+                      <span>Switch to Dev Theme</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const link = document.createElement('a')
+                    link.href = '/BALWANT_resume.pdf'
+                    link.download = 'BALWANT_resume.pdf'
+                    document.body.appendChild(link)
+                    link.click()
+                    document.body.removeChild(link)
+                    setMobileOpen(false)
+                  }}
+                  className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-xl font-bold text-white text-xs shadow-sm active:scale-[0.98]"
+                >
+                  <span>Download Resume</span>
+                  <FiDownload className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </motion.nav>
   )
 }

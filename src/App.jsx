@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Education from './components/Education'
 import WhatsAppButton from './components/WhatsAppButton'
+import MobileBottomNav from './components/MobileBottomNav'
 import { ThemeProvider } from './context/ThemeContext'
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <MobileBottomNav />
       </div>
     </ThemeProvider>
   )

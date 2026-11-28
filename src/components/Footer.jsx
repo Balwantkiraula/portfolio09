@@ -42,7 +42,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-[#07080c] border-t border-slate-800 text-white relative overflow-hidden">
+    <footer className="bg-[#07080c] border-t border-slate-800 text-white relative overflow-hidden pb-20 md:pb-0">
       {/* Background Subtle Mesh grid */}
       <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
         <div
