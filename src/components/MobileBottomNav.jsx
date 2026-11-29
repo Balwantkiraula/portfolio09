@@ -15,12 +15,13 @@ const NAV_ITEMS = [
   { id: 'projects', label: 'Projects', icon: FiFolder },
 ]
 
-const MobileBottomNav = () => {
+const MobileBottomNav = ({ currentPage = 'portfolio', onNavigateToProduction, onNavigateToPortfolio }) => {
   const [activeSection, setActiveSection] = useState('home')
   const { isNamasteDev } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
+      if (currentPage === 'production') return
       const scrollPosition = window.scrollY + 140
       const trackedSections = ['home', 'about', 'experience', 'education', 'skills', 'projects', 'contact']
 
@@ -45,15 +46,25 @@ const MobileBottomNav = () => {
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [currentPage])
 
   const scrollToSection = (sectionId) => {
+    if (sectionId === 'production') {
+      onNavigateToProduction?.()
+      return
+    }
     setActiveSection(sectionId)
+    if (currentPage === 'production') {
+      onNavigateToPortfolio?.(sectionId)
+      return
+    }
     const element = document.getElementById(sectionId)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
     }
   }
+
+  const resolvedActive = currentPage === 'production' ? 'production' : activeSection
 
   return (
     <div
@@ -71,7 +82,7 @@ const MobileBottomNav = () => {
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
-          const isActive = activeSection === item.id
+          const isActive = resolvedActive === item.id
 
           return (
             <button

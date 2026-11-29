@@ -1,7 +1,7 @@
 import { FaHeart } from 'react-icons/fa'
 import { FiCode, FiTerminal } from 'react-icons/fi'
 
-const Footer = () => {
+const Footer = ({ currentPage = 'portfolio', onNavigateToProduction, onNavigateToPortfolio }) => {
   const currentYear = new Date().getFullYear()
 
   const quickLinks = [
@@ -9,6 +9,7 @@ const Footer = () => {
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Production Projects', href: '/production-projects', isPage: true },
     { name: 'Experience', href: '#experience' },
     { name: 'Contact', href: '#contact' }
   ]
@@ -34,8 +35,17 @@ const Footer = () => {
     }
   ]
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId.replace('#', ''))
+  const scrollToSection = (link) => {
+    if (link.isPage) {
+      onNavigateToProduction?.()
+      return
+    }
+    const sectionId = link.href.replace('#', '')
+    if (currentPage === 'production') {
+      onNavigateToPortfolio?.(sectionId)
+      return
+    }
+    const element = document.getElementById(sectionId)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
     }
@@ -104,7 +114,7 @@ const Footer = () => {
                 <li key={index}>
                   <button
                     type="button"
-                    onClick={() => scrollToSection(link.href)}
+                    onClick={() => scrollToSection(link)}
                     className="text-slate-400 hover:text-amber-400 transition-colors text-sm font-medium hover:translate-x-1 duration-200 cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
                   >
                     {link.name}

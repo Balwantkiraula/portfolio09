@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, LayoutGroup, AnimatePresence } from 'framer-motion'
 import profileImage from '../assets/1757647829086.jpg'
-import { FiDownload, FiSun, FiHome, FiUser, FiBookOpen, FiCode, FiFolder, FiMail } from 'react-icons/fi'
+import { FiDownload, FiSun, FiHome, FiUser, FiBookOpen, FiCode, FiFolder, FiMail, FiGlobe } from 'react-icons/fi'
 import { FaFire } from 'react-icons/fa'
 import { useTheme } from '../context/ThemeContext'
 
 // Use motion explicitly to satisfy certain linters that don't detect JSX usage
 void motion
 
-const Navbar = () => {
+const Navbar = ({ currentPage = 'portfolio', onNavigateToProduction, onNavigateToPortfolio }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -19,6 +19,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
+      if (currentPage === 'production') return
 
       // Update active section based on scroll position
       const sections = ['home', 'about', 'education', 'skills', 'projects', 'contact']
@@ -36,17 +37,26 @@ const Navbar = () => {
       }
     }
 
+    handleScroll()
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [currentPage])
 
   const scrollToSection = (sectionId) => {
+    setMobileOpen(false)
+    if (sectionId === 'production') {
+      onNavigateToProduction?.()
+      return
+    }
     setActiveSection(sectionId)
+    if (currentPage === 'production') {
+      onNavigateToPortfolio?.(sectionId)
+      return
+    }
     const element = document.getElementById(sectionId)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
     }
-    setMobileOpen(false)
   }
 
   const navItems = [
@@ -57,6 +67,8 @@ const Navbar = () => {
     { id: 'projects', label: 'Projects', icon: FiFolder },
     { id: 'contact', label: 'Contact', icon: FiMail }
   ]
+
+  const resolvedActive = currentPage === 'production' ? 'production' : activeSection
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -132,8 +144,8 @@ const Navbar = () => {
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    aria-current={activeSection === item.id ? 'true' : undefined}
-                    className={`relative px-1 py-2 text-sm font-semibold transition-all duration-300 hover:text-purple-600 ${activeSection === item.id
+                    aria-current={resolvedActive === item.id ? 'true' : undefined}
+                    className={`relative px-1 py-2 text-sm font-semibold transition-all duration-300 hover:text-purple-600 ${resolvedActive === item.id
                         ? 'text-purple-600 font-bold'
                         : 'text-slate-600 hover:text-slate-900'
                       }`}
@@ -144,7 +156,7 @@ const Navbar = () => {
                     transition={{ delay: 0.1 + index * 0.05 }}
                   >
                     {item.label}
-                    {activeSection === item.id && (
+                    {resolvedActive === item.id && (
                       <motion.span
                         layoutId="active-underline"
                         className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full"
@@ -154,6 +166,28 @@ const Navbar = () => {
                   </motion.button>
                 ))}
               </div>
+
+              {/* Subtle Production Projects Icon Button (Desktop) */}
+              <motion.button
+                type="button"
+                onClick={() => scrollToSection('production')}
+                className={`p-2 rounded-full border transition-all cursor-pointer ${
+                  currentPage === 'production'
+                    ? isNamasteDev
+                      ? 'bg-amber-500/20 border-amber-500/50 text-amber-400 shadow-amber-500/15'
+                      : 'bg-purple-50 border-purple-300 text-purple-600 shadow-xs'
+                    : isNamasteDev
+                      ? 'bg-white/5 border-amber-500/25 text-slate-300 hover:text-amber-400 hover:border-amber-500/45'
+                      : 'bg-white/90 border-slate-200 text-slate-600 hover:text-purple-600 hover:border-purple-300'
+                }`}
+                whileHover={{ scale: 1.08, y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                title="Production Projects"
+                aria-label="Production Projects"
+                aria-current={currentPage === 'production' ? 'page' : undefined}
+              >
+                <FiGlobe className="w-4 h-4" />
+              </motion.button>
 
               {/* Dev Theme Toggle Button */}
               <motion.button
@@ -278,7 +312,7 @@ const Navbar = () => {
               <div className="space-y-0.5">
                 {navItems.map((item) => {
                   const Icon = item.icon
-                  const isActive = activeSection === item.id
+                  const isActive = resolvedActive === item.id
 
                   return (
                     <button
@@ -310,6 +344,33 @@ const Navbar = () => {
                     </button>
                   )
                 })}
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('production')}
+                  aria-current={currentPage === 'production' ? 'page' : undefined}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                    currentPage === 'production'
+                      ? isNamasteDev
+                        ? 'text-amber-400 bg-amber-500/15 border border-amber-500/30'
+                        : 'text-purple-600 bg-purple-50 border border-purple-200/70'
+                      : isNamasteDev
+                        ? 'text-slate-300 hover:text-amber-300 hover:bg-slate-800/60 border border-transparent'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 border border-transparent'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <FiGlobe className="w-4 h-4 shrink-0" />
+                    <span>Production Projects</span>
+                  </span>
+                  {currentPage === 'production' && (
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isNamasteDev ? 'bg-amber-400' : 'bg-purple-600'
+                      }`}
+                    />
+                  )}
+                </button>
               </div>
 
               <div
