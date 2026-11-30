@@ -72,7 +72,7 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Left Column - Text Content */}
           <motion.div className="space-y-5" variants={container}>
-            <motion.div className="space-y-4" variants={fadeUp}>
+            <motion.div className="space-y-4 text-center lg:text-left" variants={fadeUp}>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
                 Hello! I'm <span className="bg-gradient-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent font-extrabold">Balwant Kiraula</span>
               </h3>
@@ -95,8 +95,8 @@ const About = () => {
 
             {/* Personality Traits */}
             <motion.div className="space-y-2.5" variants={fadeUp}>
-              <h4 className="text-base sm:text-lg font-bold text-slate-800">What drives me:</h4>
-              <div className="flex flex-wrap gap-2 sm:gap-2.5">
+              <h4 className="text-base sm:text-lg font-bold text-slate-800 text-center lg:text-left">What drives me:</h4>
+              <div className="flex flex-wrap gap-2 sm:gap-2.5 justify-center lg:justify-start">
                 {['Problem Solver', 'Team Player', 'Continuous Learner', 'Detail Oriented', 'Creative Thinker'].map((trait, index) => (
                   <motion.span
                     key={index}
@@ -111,7 +111,7 @@ const About = () => {
             </motion.div>
 
             {/* Resume Download Button */}
-            <motion.div className="pt-2" variants={fadeUp}>
+            <motion.div className="pt-2 flex justify-center lg:justify-start" variants={fadeUp}>
               <motion.button
                 onClick={handleDownloadResume}
                 className="group relative inline-flex items-center px-7 py-3 sm:px-8 sm:py-3.5 bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold rounded-full shadow-md hover:shadow-purple-500/20 text-sm sm:text-base"

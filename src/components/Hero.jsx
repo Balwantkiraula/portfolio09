@@ -272,13 +272,14 @@ const Hero = () => {
 
             {/* Action Buttons */}
             <motion.div
-              className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center lg:justify-start items-center w-full"
+              className="flex flex-col gap-3.5 justify-center lg:justify-start items-center w-full lg:flex-row lg:flex-wrap"
               variants={itemVariants}
             >
+              {/* Explore Projects — full width on mobile */}
               <motion.button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="group relative w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-purple-600 via-indigo-500 to-cyan-500 rounded-full font-bold text-white shadow-md hover:shadow-lg hover:shadow-cyan-500/20 flex justify-center items-center gap-2 cursor-pointer"
+                className="group relative w-full lg:w-auto px-7 py-3.5 bg-gradient-to-r from-purple-600 via-indigo-500 to-cyan-500 rounded-full font-bold text-white shadow-md hover:shadow-lg hover:shadow-cyan-500/20 flex justify-center items-center gap-2 cursor-pointer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -286,39 +287,42 @@ const Hero = () => {
                 <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </motion.button>
 
-              <motion.a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-7 py-3.5 bg-white/90 hover:bg-white text-slate-800 font-bold rounded-full border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 flex justify-center items-center gap-2 transition-all cursor-pointer"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <FiMail className="text-purple-600 w-4 h-4" />
-                Get In Touch
-              </motion.a>
+              {/* Get In Touch + Copy Email — side by side on mobile */}
+              <div className="flex flex-row gap-3 w-full lg:w-auto lg:contents">
+                <motion.a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 lg:flex-none lg:w-auto px-5 py-3.5 bg-white/90 hover:bg-white text-slate-800 font-bold rounded-full border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 flex justify-center items-center gap-2 transition-all cursor-pointer"
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  <FiMail className="text-purple-600 w-4 h-4" />
+                  Get In Touch
+                </motion.a>
 
-              <motion.button
-                type="button"
-                onClick={copyEmailToClipboard}
-                title="Copy email address"
-                className={`w-full sm:w-auto px-5 py-3.5 rounded-full font-bold shadow-2xs border flex items-center justify-center gap-2 transition-all cursor-pointer ${copied
-                    ? 'bg-emerald-500 border-emerald-600 text-white shadow-md'
-                    : 'bg-white/80 hover:bg-white border-slate-200 text-slate-700'
-                  }`}
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                {copied ? (
-                  <>
-                    <FiCheck className="text-base animate-bounce" /> Copied!
-                  </>
-                ) : (
-                  <>
-                    <FiCopy className="text-slate-500" /> Copy Email
-                  </>
-                )}
-              </motion.button>
+                <motion.button
+                  type="button"
+                  onClick={copyEmailToClipboard}
+                  title="Copy email address"
+                  className={`flex-1 lg:flex-none lg:w-auto px-5 py-3.5 rounded-full font-bold shadow-2xs border flex items-center justify-center gap-2 transition-all cursor-pointer ${copied
+                      ? 'bg-emerald-500 border-emerald-600 text-white shadow-md'
+                      : 'bg-white/80 hover:bg-white border-slate-200 text-slate-700'
+                    }`}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  {copied ? (
+                    <>
+                      <FiCheck className="text-base animate-bounce" /> Copied!
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy className="text-slate-500" /> Copy Email
+                    </>
+                  )}
+                </motion.button>
+              </div>
             </motion.div>
 
             {/* Social Profile Links Under CTAs */}
