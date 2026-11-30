@@ -245,13 +245,13 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
           })}
         </motion.div>
 
-        {/* Compact NamasteDev-Style Zig-Zag 4-Column Card Grid */}
+        {/* 2-col mobile + zig-zag stagger on all screen sizes */}
         <motion.div
           key={selectedCategory}
           variants={container}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-start pb-10"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 items-start pb-10"
         >
           {filteredProjects.map((project, index) => (
             <motion.article
@@ -259,8 +259,8 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
               variants={fadeUp}
               whileHover={{ y: -8, scale: 1.02 }}
               transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-              className={`group relative rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-300 border overflow-hidden ${
-                index % 2 === 1 ? 'sm:mt-8 lg:mt-12' : ''
+              className={`group relative rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-300 border overflow-hidden ${
+                index % 2 === 1 ? 'mt-6 sm:mt-8 lg:mt-12' : ''
               } ${
                 isNamasteDev
                   ? 'bg-[#11131a]/95 border-white/10 hover:border-amber-500/70 shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:shadow-[0_20px_45px_rgba(245,158,11,0.22)]'
@@ -282,9 +282,9 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
               />
 
               <div className="relative z-10">
-                {/* Top Logo Banner Box (like NamasteDev thumbnail) */}
+                {/* Top Logo Banner Box */}
                 <div
-                  className={`h-28 w-full rounded-xl mb-3.5 flex items-center justify-center px-4 overflow-hidden border transition-all duration-300 ${
+                  className={`h-20 sm:h-28 w-full rounded-xl mb-2.5 sm:mb-3.5 flex items-center justify-center px-2 sm:px-4 overflow-hidden border transition-all duration-300 ${
                     isNamasteDev
                       ? 'border-white/10 group-hover:border-amber-400/50'
                       : 'border-slate-200/70 group-hover:border-purple-300'
@@ -297,14 +297,14 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
                   <img
                     src={project.logo}
                     alt={`${project.name} logo`}
-                    className={`${project.logoClass} w-auto object-contain transition-transform duration-300 group-hover:scale-110`}
+                    className={`${project.logoClass} max-h-10 sm:max-h-none w-auto object-contain transition-transform duration-300 group-hover:scale-110`}
                     loading="lazy"
                   />
                 </div>
 
                 {/* Title */}
                 <h2
-                  className={`text-base font-extrabold tracking-tight mb-1.5 line-clamp-1 transition-colors duration-300 ${
+                  className={`text-[13px] sm:text-base font-extrabold tracking-tight mb-1 sm:mb-1.5 line-clamp-2 transition-colors duration-300 ${
                     isNamasteDev
                       ? 'text-white group-hover:text-amber-400'
                       : 'text-slate-900 group-hover:text-purple-600'
@@ -313,9 +313,9 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
                   {project.name}
                 </h2>
 
-                {/* Concise About Description */}
+                {/* Concise About Description — hidden on smallest screens, shown from xs up */}
                 <p
-                  className={`text-xs leading-relaxed mb-3.5 line-clamp-3 transition-colors duration-300 ${
+                  className={`text-[11px] sm:text-xs leading-relaxed mb-2.5 sm:mb-3.5 line-clamp-3 transition-colors duration-300 ${
                     isNamasteDev
                       ? 'text-slate-400 group-hover:text-slate-300'
                       : 'text-slate-600 group-hover:text-slate-700'
@@ -328,43 +328,43 @@ const ProductionProjects = ({ onBackToPortfolio }) => {
               <div className="relative z-10">
                 {/* Meta Row: Domain & Live Status */}
                 <div
-                  className={`flex items-center justify-between gap-2 text-[11px] font-medium mb-3 px-0.5 ${
+                  className={`flex items-center justify-between gap-1 text-[10px] sm:text-[11px] font-medium mb-2 sm:mb-3 px-0.5 ${
                     isNamasteDev ? 'text-slate-400' : 'text-slate-500'
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5 truncate">
-                    <FiGlobe className="w-3 h-3 shrink-0 opacity-80" />
+                  <span className="inline-flex items-center gap-1 truncate">
+                    <FiGlobe className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 opacity-80" />
                     <span className="truncate">{project.domain}</span>
                   </span>
 
                   <span className="inline-flex items-center gap-1 shrink-0 font-semibold">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:animate-ping" />
-                    <span className={isNamasteDev ? 'text-slate-300' : 'text-slate-700'}>
+                    <span className={`hidden sm:inline ${isNamasteDev ? 'text-slate-300' : 'text-slate-700'}`}>
                       {project.category.split(' ')[0]}
                     </span>
                   </span>
                 </div>
 
-                {/* Full-Width Pill CTA with Circular Arrow Button */}
+                {/* CTA Button */}
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full flex items-center justify-between pl-4 pr-1.5 py-1.5 rounded-xl border text-xs font-bold transition-all duration-300 active:scale-[0.98] ${
+                  className={`w-full flex items-center justify-between pl-3 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 rounded-xl border text-[11px] sm:text-xs font-bold transition-all duration-300 active:scale-[0.98] ${
                     isNamasteDev
                       ? 'bg-[#1a1510] border-amber-500/35 text-amber-400 group-hover:bg-amber-500/20 group-hover:border-amber-400/75'
                       : 'bg-purple-50/70 border-purple-200 text-purple-700 group-hover:bg-purple-100/90 group-hover:border-purple-300'
                   }`}
                 >
-                  <span>Visit Site</span>
+                  <span>Visit</span>
                   <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 ${
+                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 ${
                       isNamasteDev
                         ? 'bg-amber-500 text-black shadow-sm shadow-amber-500/40'
                         : 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-sm'
                     }`}
                   >
-                    <FiArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                    <FiArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
                   </span>
                 </a>
               </div>
