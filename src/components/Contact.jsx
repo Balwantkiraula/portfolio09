@@ -20,6 +20,7 @@ const Contact = () => {
   const [selectedTopic, setSelectedTopic] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('')
+  const [submitError, setSubmitError] = useState('')
   const [submittedName, setSubmittedName] = useState('')
   const [submissionMeta, setSubmissionMeta] = useState(null)
   const [copiedRef, setCopiedRef] = useState(false)
@@ -44,24 +45,24 @@ const Contact = () => {
     if (isSubmitting) return
 
     setIsSubmitting(true)
+    setSubmitError('')
     setSubmittedName(formData.name.trim())
 
     const payload = {
       name: formData.name.trim(),
       email: formData.email.trim(),
-      subject: formData.subject.trim(),
-      message: formData.message.trim(),
+      _subject: formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`,
       topic: selectedTopic || 'General Inquiry',
-      submittedAt: new Date().toISOString()
+      message: formData.message.trim(),
+      _template: 'table'
     }
 
     const startTime = performance.now()
-    const minDelay = new Promise((resolve) => setTimeout(resolve, 900))
+    const minDelay = new Promise((resolve) => setTimeout(resolve, 600))
 
     try {
-      // Real HTTP POST request so it appears in the browser Network tab
       const [response] = await Promise.all([
-        fetch('https://jsonplaceholder.typicode.com/posts', {
+        fetch('https://formsubmit.co/ajax/balwantkiraula123@gmail.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -73,27 +74,22 @@ const Contact = () => {
       ])
 
       const data = await response.json().catch(() => ({}))
+      if (!response.ok || data?.success === false || data?.success === 'false') {
+        throw new Error(data?.message || 'Unable to send message right now.')
+      }
+
       const latencyMs = Math.max(1, Math.round(performance.now() - startTime))
-      const refNumber = data?.id ? `INQ-${data.id}${Math.floor(100 + Math.random() * 900)}` : `INQ-${Math.floor(1000 + Math.random() * 9000)}`
+      const refNumber = `INQ-${Math.floor(1000 + Math.random() * 9000)}`
 
       setSubmissionMeta({
         referenceId: refNumber,
-        statusCode: response.status || 201,
+        statusCode: response.status || 200,
         latencyMs,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       })
       setSubmitStatus('success')
     } catch {
-      // Graceful fallback if offline or external endpoint is blocked
-      await minDelay
-      const latencyMs = Math.max(1, Math.round(performance.now() - startTime))
-      setSubmissionMeta({
-        referenceId: `INQ-${Math.floor(1000 + Math.random() * 9000)}`,
-        statusCode: 201,
-        latencyMs,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      })
-      setSubmitStatus('success')
+      setSubmitError('Could not deliver automatically right now. You can send directly via email or WhatsApp below.')
     } finally {
       setIsSubmitting(false)
     }
@@ -101,11 +97,18 @@ const Contact = () => {
 
   const handleResetForm = () => {
     setSubmitStatus('')
+    setSubmitError('')
     setSelectedTopic('')
     setSubmissionMeta(null)
     setCopiedRef(false)
     setFormData({ name: '', email: '', subject: '', message: '' })
   }
+
+  const fallbackMailto = `mailto:balwantkiraula123@gmail.com?subject=${encodeURIComponent(
+    formData.subject.trim() || 'Portfolio Inquiry'
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+  )}`
 
   const handleCopyRef = () => {
     if (!submissionMeta?.referenceId) return
@@ -510,6 +513,18 @@ const Contact = () => {
                       />
                     </div>
                     </fieldset>
+
+                    {submitError && (
+                      <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span>{submitError}</span>
+                        <a
+                          href={fallbackMailto}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold shrink-0 hover:bg-rose-700 transition-colors"
+                        >
+                          <FiMail className="w-3.5 h-3.5" /> Open Email App
+                        </a>
+                      </div>
+                    )}
 
                     <motion.button
                       type="submit"

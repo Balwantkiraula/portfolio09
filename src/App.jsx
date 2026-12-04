@@ -34,6 +34,13 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    document.title =
+      currentPage === 'production'
+        ? 'Production Projects — Balwant Kiraula | Frontend Developer'
+        : 'Balwant Kiraula — Frontend Developer (Next.js & React.js) | Portfolio'
+  }, [currentPage])
+
   const navigateToProduction = useCallback(() => {
     if (window.location.pathname !== '/production-projects') {
       window.history.pushState(null, '', '/production-projects')

@@ -19,6 +19,7 @@ const PRODUCTION_PROJECTS = [
     id: 'blazync',
     name: 'Blazync Technologies',
     category: 'SaaS & Tech',
+    focus: 'AI & SaaS Platform',
     domain: 'blazync.com',
     url: 'https://blazync.com/',
     logo: blazyncLogo,
@@ -29,6 +30,7 @@ const PRODUCTION_PROJECTS = [
     id: 'myayushclinic',
     name: 'MyAyushClinic',
     category: 'Healthcare & Wellness',
+    focus: 'Telemedicine Portal',
     domain: 'myayushclinic.com',
     url: 'https://myayushclinic.com/home',
     logo: myayushLogo,
@@ -39,6 +41,7 @@ const PRODUCTION_PROJECTS = [
     id: 'manas360',
     name: 'MANAS360',
     category: 'Healthcare & Wellness',
+    focus: 'Wellness Ecosystem',
     domain: 'manas360.com',
     url: 'https://manas360.com/landing',
     logo: manas360Logo,
@@ -49,6 +52,7 @@ const PRODUCTION_PROJECTS = [
     id: 'frappik',
     name: 'Frappik',
     category: 'D2C & E-Commerce',
+    focus: 'D2C & B2B Commerce',
     domain: 'frappik.com',
     url: 'https://frappik.com/',
     logo: frappikLogo,
@@ -59,6 +63,7 @@ const PRODUCTION_PROJECTS = [
     id: 'gred',
     name: 'GRED Institute',
     category: 'EdTech',
+    focus: 'EdTech & Skill Courses',
     domain: 'gred.co.in',
     url: 'https://gred.co.in/',
     logo: gredLogo,
@@ -69,6 +74,7 @@ const PRODUCTION_PROJECTS = [
     id: 'boostabrain',
     name: 'Boostabrain Academy',
     category: 'EdTech',
+    focus: 'LMS & CBT Mock Tests',
     domain: 'boostabrain.co.in',
     url: 'https://boostabrain.co.in/public/',
     logo: boostabrainLogo,
@@ -79,6 +85,7 @@ const PRODUCTION_PROJECTS = [
     id: 'messegy',
     name: 'Messegy Button Gen',
     category: 'SaaS & Tech',
+    focus: 'Interactive SaaS Tool',
     domain: 'messegy.com',
     url: 'https://messegy.com/whatsapp-button-generator/',
     logo: messegyLogo,
@@ -89,6 +96,7 @@ const PRODUCTION_PROJECTS = [
     id: 'sanlia',
     name: 'SANLIA Couture',
     category: 'D2C & E-Commerce',
+    focus: 'Luxury Storefront',
     domain: 'sanliacouture.com',
     url: 'https://sanliacouture.com/',
     logo: sanliaLogo,
@@ -153,6 +161,17 @@ const ProjectCard = ({ project, index, isNamasteDev }) => (
 
     {/* ── Card body ── */}
     <div className="flex flex-col flex-1 p-3 sm:p-4">
+      {/* Compact category/focus tag */}
+      <span
+        className={`inline-block self-start px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-bold tracking-wide mb-1.5 border ${
+          isNamasteDev
+            ? 'bg-amber-500/10 border-amber-500/25 text-amber-300'
+            : 'bg-purple-50 border-purple-200/80 text-purple-700'
+        }`}
+      >
+        {project.focus}
+      </span>
+
       {/* Title */}
       <h2
         className={`font-extrabold tracking-tight leading-snug mb-1 transition-colors duration-300

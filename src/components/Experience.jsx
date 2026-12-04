@@ -28,13 +28,13 @@ const Experience = () => {
       checkIconBg: "bg-purple-100 text-purple-600 border-purple-200 group-hover/item:bg-purple-600 group-hover/item:text-white",
       pillClass: "bg-white/90 text-purple-800 border-purple-200 hover:border-purple-400 hover:bg-white hover:text-purple-900 hover:shadow-sm",
       achievements: [
-        "Architected and developed a full-featured Learning Management System (LMS) frontend using Next.js App Router & React.js.",
-        "Engineered secure OTP-based authentication, JWT session handling, protected routes, and role-based access control.",
-        "Built interactive course modules featuring video lessons, quizzes, assignments, notes, and progress tracking.",
-        "Designed student dashboard for real-time progress monitoring, purchase history, and certificate generation.",
-        "Integrated RESTful APIs via Axios with modular service layers for optimal performance and scalability."
+        "Shipped production web frontends across SaaS/AI automation, Healthcare telemedicine, EdTech LMS, and D2C e-commerce using Next.js App Router & React.js.",
+        "Architected full-featured EdTech & LMS portals with live classes, video lessons, mind maps, CBT mock tests, student dashboards, and automated certificates.",
+        "Engineered secure OTP-based authentication, JWT session handling, protected routes, and role-based access control (RBAC) across client applications.",
+        "Built interactive SaaS tools and storefronts — including customizable live-preview embed widgets, telemedicine & wellness portals, and D2C/B2B commerce UIs.",
+        "Integrated RESTful APIs via Axios with Redux Toolkit state management and modular service layers for scalable, production-grade performance."
       ],
-      tech: ['Next.js', 'React.js', 'Redux Toolkit', 'Axios', 'REST APIs', 'Tailwind CSS', 'Git']
+      tech: ['Next.js', 'React.js', 'Redux Toolkit', 'Axios', 'JWT / RBAC', 'REST APIs', 'Tailwind CSS', 'Git']
     },
     {
       position: "Frontend Developer Intern",
@@ -57,7 +57,7 @@ const Experience = () => {
         "Developed custom toast notification systems and interactive micro-animations for real-time user feedback.",
         "Optimized frontend rendering performance and ensured smooth cross-device accessibility and compatibility."
       ],
-      tech: ['React.js', 'React Router', 'Tailwind CSS', 'Figma', 'JavaScript', 'CSS3', 'REST UI']
+      tech: ['React.js', 'React Router', 'Tailwind CSS', 'Figma', 'JavaScript', 'CSS3', 'Responsive UI']
     }
   ]
 

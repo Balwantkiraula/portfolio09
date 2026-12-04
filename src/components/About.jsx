@@ -78,18 +78,18 @@ const About = () => {
               </h3>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-                Frontend Developer with hands-on experience in building responsive, user-friendly
-                web applications using <span className="font-bold text-purple-600">Next.js</span>,{' '}
+                Frontend Developer shipping production web platforms with{' '}
+                <span className="font-bold text-purple-600">Next.js</span>,{' '}
                 <span className="font-bold text-purple-600">React.js</span>,{' '}
                 <span className="font-bold text-purple-600">JavaScript</span>, and{' '}
                 <span className="font-bold text-purple-600">Tailwind CSS</span>.
               </p>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                I'm highly skilled in transforming Figma designs into pixel-perfect, responsive UI,
-                developing robust reusable components, and integrating REST APIs. I am passionate
-                about writing clean code, optimizing performance, and delivering exceptionally smooth
-                user experiences while continuously learning modern frontend technologies.
+                From architecting full-featured Learning Management Systems with OTP/JWT auth and
+                role-based dashboards to delivering live client platforms across healthcare telemedicine,
+                EdTech, SaaS tooling, and D2C e-commerce — I build modular component systems,
+                clean Axios REST service layers, and responsive interfaces optimized for real users.
               </p>
             </motion.div>
 
@@ -239,23 +239,23 @@ const About = () => {
             <motion.div className="grid grid-cols-2 gap-2.5 sm:gap-4 w-full" variants={container}>
               {[
                 {
-                  value: 'Entry Level',
-                  label: 'Experience Level',
+                  value: '8+ Live',
+                  label: 'Production Platforms',
                   color: 'text-purple-600',
                   bg: 'bg-gradient-to-br from-white/95 via-purple-50/65 to-indigo-50/45',
                   border: 'border-purple-200/90 hover:border-purple-400',
                   shadow: 'hover:shadow-purple-500/15'
                 },
                 {
-                  value: '15+',
-                  label: 'Projects Completed',
+                  value: '4 Domains',
+                  label: 'SaaS • Health • EdTech • D2C',
                   color: 'text-pink-600',
                   bg: 'bg-gradient-to-br from-white/95 via-pink-50/65 to-rose-50/45',
                   border: 'border-pink-200/90 hover:border-pink-400',
                   shadow: 'hover:shadow-pink-500/15'
                 },
                 {
-                  value: 'React & Next',
+                  value: 'Next & React',
                   label: 'Core Specialization',
                   color: 'text-cyan-600',
                   bg: 'bg-gradient-to-br from-white/95 via-cyan-50/65 to-blue-50/45',
@@ -263,8 +263,8 @@ const About = () => {
                   shadow: 'hover:shadow-cyan-500/15'
                 },
                 {
-                  value: 'Fast Adaptability',
-                  label: 'Growth Mindset',
+                  value: 'Production',
+                  label: 'Auth, APIs & UI Delivery',
                   color: 'text-amber-600',
                   bg: 'bg-gradient-to-br from-white/95 via-amber-50/65 to-orange-50/45',
                   border: 'border-amber-200/90 hover:border-amber-400',

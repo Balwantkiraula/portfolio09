@@ -96,17 +96,18 @@ const Hero = () => {
           } else if (cmdText === 'cat skills.json') {
             outputText = [
               '  {',
-              '    "core": ["React.js", "Next.js", "JavaScript (ES6+)"],',
+              '    "core": ["Next.js", "React.js", "JavaScript (ES6+)"],',
+              '    "stateAndApi": ["Redux Toolkit", "Axios", "JWT / RBAC"],',
               '    "styling": ["Tailwind CSS", "CSS3", "Framer Motion"],',
-              '    "tools": ["Git", "GitHub", "Redux", "REST APIs", "Vercel"]',
+              '    "domains": ["EdTech LMS", "Telemedicine", "SaaS", "D2C"]',
               '  }'
             ]
           } else if (cmdText === 'git status') {
             outputText = [
               '  On branch main',
               '  Your branch is up to date with \'origin/main\'.',
-              '  ✔ 15+ Projects successfully built & deployed.',
-              '  ✔ Clean code architecture. Ready to contribute! 🚀'
+              '  ✔ 8+ Live Production Platforms & 15+ Apps Shipped.',
+              '  ✔ Clean modular architecture. Ready to contribute! 🚀'
             ]
           } else {
             outputText = ['  Command executed successfully.']
@@ -250,8 +251,9 @@ const Hero = () => {
               className="text-base sm:text-lg text-slate-600 mb-6 max-w-xl leading-relaxed font-medium w-full"
               variants={itemVariants}
             >
-              Passionate about creating modern, high-performance web applications.
-              I specialize in turning Figma designs into pixel-perfect, responsive React &amp; Next.js experiences with clean architecture.
+              Frontend Developer engineering fast, production-grade Next.js &amp; React.js applications across{' '}
+              <span className="font-bold text-slate-800">EdTech LMS, Telemedicine, SaaS, and D2C</span>{' '}
+              — with clean API layers, auth flows, and responsive UI architecture.
             </motion.p>
 
             {/* Quick Proof Pills */}
@@ -260,10 +262,10 @@ const Hero = () => {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 border border-purple-200/90 text-purple-700 text-xs font-bold rounded-lg shadow-2xs">
-                <FiCheckCircle className="text-purple-600 w-3.5 h-3.5" /> 15+ Projects Completed
+                <FiCheckCircle className="text-purple-600 w-3.5 h-3.5" /> 8+ Live Production Sites
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 border border-cyan-200/90 text-cyan-700 text-xs font-bold rounded-lg shadow-2xs">
-                <FiCheckCircle className="text-cyan-600 w-3.5 h-3.5" /> Blazync Developer
+                <FiCheckCircle className="text-cyan-600 w-3.5 h-3.5" /> Frontend @ Blazync
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 border border-emerald-200/90 text-emerald-700 text-xs font-bold rounded-lg shadow-2xs">
                 <FiCheckCircle className="text-emerald-600 w-3.5 h-3.5" /> MCA Graduate
