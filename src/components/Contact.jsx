@@ -167,12 +167,12 @@ const Contact = () => {
   }
 
   return (
-    <motion.section 
-      id="contact" 
-      className="py-16 md:py-20 bg-transparent relative overflow-hidden scroll-mt-20" 
-      initial="hidden" 
-      whileInView="show" 
-      viewport={{ once: true, amount: 0.15 }} 
+    <motion.section
+      id="contact"
+      className="py-16 md:py-20 bg-transparent relative overflow-hidden scroll-mt-20"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.15 }}
       variants={container}
     >
       {/* Background Glow */}
@@ -194,8 +194,8 @@ const Contact = () => {
 
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           {/* Left Column - Contact Details Card with Purple Theme Background */}
-          <motion.div 
-            className="bg-gradient-to-br from-white/95 via-purple-50/60 to-indigo-50/45 backdrop-blur-md rounded-3xl border border-purple-200/90 hover:border-purple-400 shadow-md hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between relative group hover:-translate-y-1.5 overflow-hidden" 
+          <motion.div
+            className="bg-gradient-to-br from-white/95 via-purple-50/60 to-indigo-50/45 backdrop-blur-md rounded-3xl border border-purple-200/90 hover:border-purple-400 shadow-md hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between relative group hover:-translate-y-1.5 overflow-hidden"
             variants={fadeUp}
           >
             <div>
@@ -271,14 +271,14 @@ const Contact = () => {
           </motion.div>
 
           {/* Right Column - Contact Form with Cyan/Blue Theme Background */}
-          <motion.div 
-            className="bg-gradient-to-br from-white/95 via-cyan-50/60 to-blue-50/45 backdrop-blur-md rounded-3xl border border-cyan-200/90 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 p-4 sm:p-6 md:p-8 flex flex-col justify-between min-h-[500px] relative group hover:-translate-y-1.5 overflow-hidden" 
+          <motion.div
+            className="bg-gradient-to-br from-white/95 via-cyan-50/60 to-blue-50/45 backdrop-blur-md rounded-3xl border border-cyan-200/90 hover:border-cyan-400 shadow-md hover:shadow-xl hover:shadow-cyan-500/15 transition-all duration-300 p-4 sm:p-6 md:p-8 flex flex-col justify-between min-h-[500px] relative group hover:-translate-y-1.5 overflow-hidden"
             variants={fadeUp}
           >
             <AnimatePresence mode="wait">
               {submitStatus === 'success' ? (
                 /* Enhanced Production-Ready Thank You State */
-                <motion.div 
+                <motion.div
                   key="thank-you"
                   className="py-4 sm:py-6 px-2 text-center flex flex-col items-center justify-between h-full space-y-5 my-auto"
                   initial={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -433,85 +433,84 @@ const Contact = () => {
                           key={i}
                           type="button"
                           onClick={() => handleTopicClick(topic)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                            selectedTopic === topic
-                              ? 'bg-cyan-600 text-white border-cyan-600 shadow-xs scale-105'
-                              : 'bg-white/80 text-slate-700 border-cyan-200/80 hover:border-cyan-400 hover:bg-white'
-                          }`}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${selectedTopic === topic
+                            ? 'bg-cyan-600 text-white border-cyan-600 shadow-xs scale-105'
+                            : 'bg-white/80 text-slate-700 border-cyan-200/80 hover:border-cyan-400 hover:bg-white'
+                            }`}
                         >
                           {topic}
                         </button>
                       ))}
                     </div>
                   </div>
-                  
+
                   <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
                     <fieldset disabled={isSubmitting} className="space-y-3.5 disabled:opacity-70 transition-opacity">
                       <div className="grid md:grid-cols-2 gap-3.5">
+                        <div>
+                          <label htmlFor="name" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                            Your Name *
+                          </label>
+                          <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
+                            placeholder="e.g. Alex Johnson"
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="email" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                            className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
+                            placeholder="alex@company.com"
+                          />
+                        </div>
+                      </div>
+
                       <div>
-                        <label htmlFor="name" className="block text-xs font-extrabold text-slate-700 mb-1.5">
-                          Your Name *
+                        <label htmlFor="subject" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                          Subject / Opportunity *
                         </label>
                         <input
                           type="text"
-                          id="name"
-                          name="name"
-                          value={formData.name}
+                          id="subject"
+                          name="subject"
+                          value={formData.subject}
                           onChange={handleChange}
                           required
                           className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
-                          placeholder="e.g. Alex Johnson"
+                          placeholder="e.g. Frontend Developer Role / Project Proposal"
                         />
                       </div>
-                      
+
                       <div>
-                        <label htmlFor="email" className="block text-xs font-extrabold text-slate-700 mb-1.5">
-                          Email Address *
+                        <label htmlFor="message" className="block text-xs font-extrabold text-slate-700 mb-1.5">
+                          Your Message *
                         </label>
-                        <input
-                          type="email"
-                          id="email"
-                          name="email"
-                          value={formData.email}
+                        <textarea
+                          id="message"
+                          name="message"
+                          value={formData.message}
                           onChange={handleChange}
                           required
-                          className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
-                          placeholder="alex@company.com"
+                          rows={3}
+                          className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all resize-none shadow-2xs"
+                          placeholder="Tell me about the role, project goals, timeline, or any questions..."
                         />
                       </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="subject" className="block text-xs font-extrabold text-slate-700 mb-1.5">
-                        Subject / Opportunity *
-                      </label>
-                      <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all shadow-2xs"
-                        placeholder="e.g. Frontend Developer Role / Project Proposal"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="message" className="block text-xs font-extrabold text-slate-700 mb-1.5">
-                        Your Message *
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        rows={3}
-                        className="w-full px-3.5 py-2.5 bg-white/80 border border-cyan-200/90 rounded-xl text-slate-800 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 focus:bg-white transition-all resize-none shadow-2xs"
-                        placeholder="Tell me about the role, project goals, timeline, or any questions..."
-                      />
-                    </div>
                     </fieldset>
 
                     {submitError && (

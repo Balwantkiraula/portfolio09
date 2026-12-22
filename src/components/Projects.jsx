@@ -135,10 +135,6 @@ const Projects = () => {
 
       {/* Horizontal Auto-Scrolling Single Line Showcase */}
       <div className="relative w-full overflow-hidden py-4">
-        {/* Left & Right Smooth Edge Fade Overlays */}
-        <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-20 md:w-32 bg-gradient-to-r from-[#fff0ea] via-[#f4f0ff]/80 to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-20 md:w-32 bg-gradient-to-l from-[#eefafd] via-[#f4f0ff]/80 to-transparent z-20 pointer-events-none" />
-
         {/* Auto Scrolling Marquee Track */}
         <div className="animate-marquee-scroll flex gap-6 items-stretch px-4">
           {duplicatedProjects.map((project, idx) => (
